@@ -13,8 +13,8 @@ Senior Full-stack Python Engineer with over 15 years of hands-on commercial expe
 
 ## SKILLS
 - **AI & Machine Learning:** LangGraph, Llamaindex, Model Context Protocol (MCP), n8n, Google ADK (Agent Development Kit), Huggingface, CLIP, vLLM, Gemini API, Claude API
-- **Languages:** Python, JavaScript/TypeScript, SQL, PHP
-- **Backend Frameworks:** Django, Django REST Framework (DRF), FastAPI, Node.js, Laravel
+- **Languages:** Python, JavaScript/TypeScript, SQL, PHP, C#
+- **Backend Frameworks:** Django, Django REST Framework (DRF), FastAPI, Node.js, Laravel, .NET Framework
 - **Frontend Frameworks:** Vue.js, Angular
 - **Cloud, DevOps & DB:** Docker, AWS, Terraform, PostgreSQL, MongoDB, Clickhouse, Redis
 
