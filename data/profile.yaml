@@ -1,0 +1,506 @@
+# =============================================================================
+#  SINGLE SOURCE OF TRUTH
+# =============================================================================
+#  Everything on devjcat.com, the GitHub profile README, the CV/resume markdown
+#  and the PDFs is generated from THIS file. Edit only here.
+#
+#    npm run build        -> html + markdown for every language
+#    npm run build:pdf    -> the same, plus regenerated PDFs (needs Chrome)
+#    npm run translate    -> refresh data/translations/*.yaml via GitHub Models
+#    npm run check        -> fail if generated files drift from this file
+#
+#  CI (.github/workflows/site.yml) runs all of the above on push to master and
+#  commits the result back, so master is always in sync with this file.
+# =============================================================================
+
+site:
+  base_url: https://devjcat.com
+  default_language: en
+  # Add a code here and the pipeline will translate + publish /<code>/ pages
+  # and <name>.<code>.pdf documents on the next run.
+  languages: [en, ru, de, es]
+  language_names:
+    en: English
+    ru: Русский
+    de: Deutsch
+    es: Español
+  copyright_year: 2026
+  logo: assets/images/logo_small.png
+
+person:
+  name: Vitalii Gerasimov
+  title: AI / Python Engineer | LLM Agents, LangGraph, MCP
+  title_long: Senior AI / Python Engineer | LLM Agents, LangGraph & MCP
+  location: Tbilisi, Georgia
+  phone: "+995 599 089 376"
+  email: social_zeloras.hepi6@8shield.net
+  photo: assets/images/vg.jpg
+  links:
+    - id: linkedin
+      name: LinkedIn
+      label: linkedin.com/in/krasnoglazik
+      url: https://www.linkedin.com/in/krasnoglazik
+    - id: github
+      name: GitHub
+      label: github.com/zeloras
+      url: https://github.com/zeloras
+    - id: telegram
+      name: Telegram
+      label: t.me/zeloras
+      url: https://t.me/zeloras
+  summary:
+    # cv/index.html — "Professional Summary"
+    site: >-
+      AI / Full-stack Python Engineer with over 15 years of commercial experience in software
+      development. Currently an Artificial Intelligence Engineer at Improvado, building LLM agents,
+      RAG pipelines, and automated analytics, while running devjcat LLC as a boutique B2B
+      engineering and AI consultancy. Skilled in Python (Django, DRF, FastAPI), PHP (Laravel),
+      C# (.NET), and JavaScript (Node.js, Vue.js, Angular, Next.js). Strong background in network
+      security and software engineering. Passionate about solving real business problems, building
+      efficient systems, and mentoring developers. Interested in AI tools, automation, and
+      assistive technology like prosthetics.
+    # assets/artifacts/resume.md — one dense paragraph
+    resume: >-
+      Senior Full-stack Python Engineer with over 15 years of hands-on commercial experience in
+      software development. Passionate about writing clean, efficient code and building intelligent,
+      cutting-edge solutions that solve real business challenges.
+    # assets/artifacts/cv.md — long form, one paragraph per list item
+    cv:
+      - >-
+        Senior Full-stack Python Engineer with over 15 years of hands-on commercial experience in
+        software development. Passionate about writing clean, efficient code and building
+        intelligent, cutting-edge solutions that solve real business challenges. Transitioned from
+        classic enterprise development (.NET, Python, Angular) to cutting-edge AI engineering.
+      - >-
+        Currently an AI Engineer at Improvado, building LLM-based agents, RAG pipelines, and
+        automated analytics for a marketing data platform, while running devjcat LLC as a B2B
+        engineering consultancy. Focused on Autonomous Software Engineering: multi-agent systems,
+        LLM-driven automation workflows, and automated code-review pipelines using LangGraph,
+        Model Context Protocol (MCP), n8n, and Google ADK. Strong advocate for being a hands-on
+        Individual Contributor (IC) who drives architecture and writes production-ready code.
+    # README.md — GitHub profile intro
+    readme: >-
+      I'm a full-stack developer with 15+ years of experience building backend-heavy web systems.
+      I specialize in Python and Django but also worked with PHP, C#, and JavaScript across a range
+      of stacks. My focus is on practical problem-solving, clean architecture, and performance.
+      I enjoy working on systems that actually help people — especially in business and assistive tech.
+  # Bullet list under the resume summary
+  highlights:
+    - lead: AI & Automation
+      text: >-
+        Deep expertise in developing multi-agent systems, RAG pipelines, and LLM-driven automation
+        workflows using LangGraph, Llamaindex, Model Context Protocol (MCP), n8n, and Google ADK.
+    - lead: Backend & Architecture
+      text: >-
+        Solid foundation in architecting complex backend systems, building scalable microservices,
+        and optimizing databases.
+    - lead: Hands-on Technical Leadership
+      text: >-
+        Extensive experience driving technical decisions, designing system architecture, and
+        establishing coding best practices. Capable of mentoring engineers through code reviews
+        while remaining heavily involved in active coding.
+    - lead: Full-Stack Proficiency
+      text: >-
+        Strong understanding of modern frontend-backend interactions, successfully delivering
+        end-to-end projects from infrastructure setup to deployment.
+
+company:
+  name: devjcat LLC
+  subtitle: Boutique B2B Technology Consultancy
+  tagline: >-
+    Custom software engineering, AI integration, and advanced IT solutions for global businesses.
+  team_tagline: Meet the people behind devjcat LLC.
+  overview:
+    - >-
+      devjcat LLC is a boutique B2B technology consultancy specializing in custom software
+      engineering, artificial intelligence integration, and advanced IT solutions. We partner with
+      global businesses to build scalable, high-performance applications and automate complex
+      technical workflows.
+    - >-
+      With over 15 years of commercial engineering experience, our core expertise lies in backend
+      architecture, modern full-stack development, and cutting-edge AI systems (including LLM
+      Agents, LangGraph, and Model Context Protocol). From refactoring legacy code to designing
+      sophisticated multi-agent infrastructures, we deliver clean, maintainable, and efficient
+      solutions tailored to our clients' unique business needs.
+    - >-
+      Operating entirely remotely, we provide dedicated B2B contracting and consulting services to
+      enterprise clients across the United Kingdom, Europe, and worldwide.
+  specialties:
+    - Custom Software Development
+    - Artificial Intelligence & LLM Integrations
+    - Python (Django), Node.js, and modern frontend frameworks
+    - Technical Architecture & IT Consulting
+    - B2B Engineering Contracting
+  details:
+    founder: Vitalii Gerasimov
+    website: https://devjcat.com
+    website_label: devjcat.com
+    email: business@devjcat.com
+    industry: IT Services and IT Consulting
+    size: 0–10 employees
+    address: Tbilisi 0160, Georgia
+    founded: "2026"
+
+# Rendered on cv/index.html ("Technical Skills") — keep group ids stable, they
+# are what the translation cache keys off.
+skills:
+  - id: languages
+    label: Languages
+    items: [Python, JavaScript/TypeScript, SQL, PHP, C#]
+  - id: ai
+    label: AI & Agentic Frameworks
+    items:
+      [LangGraph, Llamaindex, Model Context Protocol (MCP), RAG, Google ADK, n8n, LangChain]
+  - id: llm
+    label: LLMs & ML Tools
+    items:
+      [Huggingface, CLIP, Panako, vLLM, Claude API, Gemini API, OpenAI API, embeddings, LLM evaluation]
+  - id: backend
+    label: Backend & APIs
+    items: [Django, Django REST Framework (DRF), FastAPI, Node.js, Laravel, .NET Framework]
+  - id: frontend
+    label: Frontend Frameworks
+    items: [Vue.js, Angular, React, Next.js, ExtJS, Kendo UI]
+  - id: infra
+    label: Cloud, DevOps & Databases
+    items:
+      [Docker, AWS, Terraform, Linux, PostgreSQL, MySQL, MSSQL, MongoDB, Clickhouse, Redis]
+
+# -----------------------------------------------------------------------------
+# Experience. Newest first.
+#   start/end : "YYYY-MM" | "YYYY" | end: present
+#   bullets   : lead is the bold prefix in the CV; site/resume use text only
+#   in        : which documents the entry appears in (default: all)
+# -----------------------------------------------------------------------------
+experience:
+  - company: Improvado
+    role: Artificial Intelligence Engineer
+    location: San Diego, CA
+    remote: true
+    start: 2026-07
+    end: present
+    summary: >-
+      AI engineer on a marketing analytics SaaS platform, building LLM-powered product features
+      end to end.
+    bullets:
+      - lead: Agentic Product Features
+        text: >-
+          Design and implement AI/ML capabilities for Improvado's SaaS platform, including LLM-based
+          agents, retrieval-augmented generation (RAG) pipelines, and automated analytics.
+      - lead: Model Delivery
+        text: >-
+          Fine-tune, evaluate, and deploy large language models for domain-specific marketing
+          analytics use cases; monitor performance, detect regressions, and build feedback loops for
+          continuous improvement.
+      - lead: Data Foundations
+        text: >-
+          Build and maintain data pipelines that feed AI systems with high-quality, structured
+          marketing and revenue data.
+      - lead: Production Integrations
+        text: >-
+          Integrate third-party AI APIs (Anthropic, OpenAI) and open-source models into production
+          services.
+      - lead: Cross-functional Delivery
+        text: >-
+          Translate business requirements into AI-driven solutions together with product and
+          engineering teams, and contribute to architectural decisions for AI components.
+    tech: [Python, LLM agents, RAG, Claude API, OpenAI API, open-source LLMs, data pipelines, Docker]
+
+  - company: devjcat LLC
+    role: Founder / Software Engineer
+    location: Cheyenne, WY
+    remote: true
+    start: 2026-04
+    end: present
+    summary: >-
+      Providing high-end B2B software engineering and technical consulting services to international
+      enterprise clients, specializing in AI integration and workflow automation.
+    bullets:
+      - lead: Autonomous Code Review Pipeline
+        text: >-
+          Architected and deployed an automated, LLM-driven code review system for GitHub commits
+          using n8n, significantly reducing manual PR review time.
+      - lead: AI Agent Development
+        text: >-
+          Built autonomous AI agents using Google ADK capable of deep project repository analysis,
+          integrating custom Cursor skills so agents resolve tasks and generate end-to-end Pull
+          Requests.
+      - lead: B2B Integrations
+        text: >-
+          Designed and implemented multi-agent systems and AI-driven solutions using LangGraph and
+          MCP.
+      - lead: Full-stack Delivery
+        text: >-
+          Build scalable backend systems and modern frontend applications using Python and modern
+          JavaScript frameworks.
+    tech: [Python, LangGraph, MCP, n8n, Google ADK, Claude API, Gemini API, Node.js, Django]
+
+  - company: Moonbug Entertainment
+    role: Python Engineer RnD
+    location: London, UK
+    remote: true
+    start: 2025-07
+    end: 2026-07
+    summary: >-
+      Core contributor to the R&D team, focusing on AI-driven content analysis and internal process
+      automation.
+    bullets:
+      - lead: Agentic Automation
+        text: >-
+          Built an internal AI agent system using LangGraph with MCP server integration to automate
+          complex internal workflows, handling full-stack implementation from backend architecture
+          and MCP servers to individual agents and the frontend.
+      - lead: Media Processing Pipeline
+        text: >-
+          Engineered a video categorization and music detection pipeline utilizing Panako for
+          accurate audio fingerprinting.
+      - lead: Computer Vision & ML
+        text: >-
+          Developed ML-powered video analysis pipelines using CLIP models for automated content
+          understanding and classification.
+      - lead: Document AI
+        text: >-
+          Created a scalable document categorization system for internal company knowledge bases
+          using embeddings and the Gemini API.
+    tech: [Python, LangGraph, MCP, CLIP, Panako, Gemini API, vLLM, Clickhouse, Docker, embeddings]
+
+  - company: Sloboda Studio
+    role: Tech Lead / Senior Python Engineer
+    location: Kharkiv, Ukraine
+    start: 2021-03
+    end: 2025-06
+    summary: >-
+      Acted as a hands-on technical leader for teams of 2–8 developers. Drove technical decisions,
+      designed architectures, and remained heavily involved in active coding.
+    bullets:
+      - lead: LLM & AI Integration
+        text: >-
+          Spearheaded the integration of LLM technologies and Huggingface tools, implementing robust
+          information indexing and data processing pipelines using Llamaindex and LangChain.
+      - lead: Web Architecture
+        text: >-
+          Architected and developed complex web applications and Proof of Concepts using Python
+          (Django/DRF) and FastAPI on the backend, with Vue and React on the frontend.
+      - lead: DevOps & Infrastructure
+        text: >-
+          Set up, provisioned, and maintained project infrastructure on AWS using Terraform.
+      - lead: Delivery
+        text: >-
+          Built architecture diagrams, sequence diagrams, and project estimates, and ensured code
+          quality across the engineering team.
+    tech:
+      [Python, Django, FastAPI, Vue.js, React, Llamaindex, LangChain, Huggingface, AWS, Terraform, PostgreSQL]
+
+  - company: GeekGroup LLC
+    role: Senior Full-stack Developer
+    location: Odesa, Ukraine
+    start: 2019-02
+    end: 2021-03
+    bullets:
+      - lead: Enterprise Healthcare Solutions
+        text: >-
+          Maintained, refactored, and developed complex enterprise projects in the healthcare sector.
+      - lead: Legacy Refactoring
+        text: >-
+          Fixed legacy code and optimized database queries, working closely with the NY-based team,
+          MSSQL developers, and QA to ensure system stability.
+    tech: [C#, .NET Framework, MSSQL, Angular, HTML5, CSS3]
+
+  - company: AdvancedOnline
+    role: Full-stack Developer
+    location: Moscow, Russia
+    start: 2018-01
+    end: 2019-02
+    bullets:
+      - lead: Crypto Services
+        text: >-
+          Developed various projects including cryptocurrency services and maintained ETH/Bitcoin
+          nodes.
+      - lead: Microservices & Migration
+        text: >-
+          Migrated core monolithic applications from Yii1 to Yii2 and maintained a robust
+          microservices architecture.
+    tech: [PHP (Yii1/Yii2, Laravel), Python (Django/Flask), Node.js, Docker, Redis, PostgreSQL, MySQL]
+
+  - company: Smartis, compaider, 3DaVinci, ivox
+    role: Full-stack / Web Developer
+    start: 2012-09
+    end: 2018-01
+    bullets:
+      - lead: Public Analytics (Smartis)
+        text: >-
+          Developed a public WiFi access portal featuring built-in customer analytics (traffic,
+          visitor frequency) using Python and Linux bash scripts.
+      - lead: SaaS Development (compaider)
+        text: >-
+          Built a SaaS platform for search companies in Cyprus, allowing users to generate custom
+          web pages.
+      - lead: E-commerce & CMS
+        text: >-
+          Built custom CMS modules, retail e-commerce platforms, and server configurations.
+    tech: [PHP, MySQL, MongoDB, ElasticSearch, JavaScript, AngularJS, Redis, D3, Linux]
+
+  - company: Various studios and freelance
+    role: Web Developer
+    start: "2010"
+    end: "2012"
+    bullets:
+      - lead: Web & CMS
+        text: >-
+          Built websites, SaaS platforms, and CMS tools using Kohana, CodeIgniter, Laravel, Bitrix,
+          and more.
+    tech: [PHP, Kohana, CodeIgniter, Laravel, Bitrix, MySQL]
+
+education:
+  - school: Saint Petersburg State University of Engineering and Economics
+    focus: Coursework in Network Security and Software Development
+
+certifications:
+  - issuer: Anthropic
+    year: "2026"
+    items:
+      - Building with the Claude API
+      - Introduction to Model Context Protocol (MCP)
+      - Claude Code in Action
+      - Introduction to Subagents & Agent Skills
+  - issuer: Hugging Face
+    year: "2025"
+    items:
+      - AI Agents Fundamentals
+      - Fundamentals of MCP
+
+languages:
+  - name: Russian
+    level: Native
+  - name: English
+    level: Professional Working
+  - name: Ukrainian
+    level: Elementary
+
+interests:
+  - Building AI agents and automation workflows for real-world problems
+  - ML/AI-powered content analysis and categorization
+  - Solving business problems with practical, scalable systems
+  - Infrastructure-as-code, developer productivity, and code clarity
+  - Interest in assistive technologies and prosthetics
+
+# GitHub profile README extras. "Current Work" is derived from the experience
+# entries that are still running, so it never needs touching here.
+readme:
+  greeting: Hi, I'm Vitalii 👋
+  # {location} and {roles} are filled in from the data above — keep the braces.
+  location_line: >-
+    Currently based in **{location}**, working remotely as {roles}.
+  quote: Programming languages are tools — value comes from solving actual problems.
+  find_me:
+    - { name: LinkedIn, color: "0A66C2", logo: linkedin, logo_color: white, url: https://www.linkedin.com/in/krasnoglazik }
+    - { name: GitHub, color: "181717", logo: github, logo_color: white, url: https://github.com/zeloras }
+    - { name: devjcat.com, color: "000000", logo: About.me, logo_color: white, url: https://devjcat.com }
+  tech_stack:
+    - label: Backend
+      items:
+        - { name: Python, color: "05122A", logo: python }
+        - { name: Django, color: "092E20", logo: django }
+        - { name: FastAPI, color: "009688", logo: fastapi }
+        - { name: Laravel, color: "FF2D20", logo: laravel }
+        - { name: PHP, color: "777BB4", logo: php }
+        - { name: "C#", color: "239120", logo: c-sharp, slug: "C%23" }
+        - { name: Node.js, color: "339933", logo: node.js }
+    - label: Frontend
+      items:
+        - { name: Vue.js, color: "4FC08D", logo: vue.js }
+        - { name: Angular, color: "DD0031", logo: angular }
+        - { name: Next.js, color: "000000", logo: next.js }
+        - { name: ExtJS }
+        - { name: KendoUI }
+    - label: Databases
+      items:
+        - { name: PostgreSQL, color: "336791", logo: postgresql }
+        - { name: MySQL, color: "4479A1", logo: mysql }
+        - { name: MongoDB, color: "47A248", logo: mongodb }
+        - { name: Redis }
+        - { name: MSSQL }
+        - { name: Clickhouse }
+    - label: Cloud & DevOps
+      items:
+        - { name: Docker, color: "2496ED", logo: docker }
+        - { name: AWS, color: "232F3E", logo: amazonaws }
+        - { name: Terraform, color: "623CE4", logo: terraform }
+        - { name: Linux }
+        - { name: bash scripts }
+        - { name: cron }
+    - label: AI / ML / LLM Tools
+      items:
+        - { name: LangGraph, emoji: 🤖 }
+        - { name: MCP, emoji: 🔗 }
+        - { name: LangChain, emoji: 🧠 }
+        - { name: LlamaIndex, emoji: 🔍 }
+        - { name: RAG, emoji: 📚 }
+        - { name: Hugging Face, emoji: 🤗 }
+        - { name: CLIP, emoji: 🎯 }
+        - { name: Panako, emoji: 🎵 }
+        - { name: Claude API, emoji: 🅰️ }
+        - { name: Gemini API, emoji: ✨ }
+        - { name: vLLM, emoji: ⚡ }
+        - { name: n8n, emoji: 🔄 }
+        - { name: Google ADK, emoji: 🛠️ }
+
+# UI chrome. Everything here is translated per language by the pipeline.
+ui:
+  nav:
+    company: Company
+    team: Team
+    cv: My CV
+  sections:
+    overview: Overview
+    specialties: Core Specialties
+    company_details: Company Details
+    summary: Professional Summary
+    skills: Technical Skills
+    experience: Experience
+    education: Education
+    certifications: Certifications
+    languages: Languages
+    interests: Interests
+    current_work: Current Work
+    tech_stack: Tech Stack
+    find_me: Find me online
+    our_team: Our Team
+  labels:
+    present: Present
+    remote: Remote
+    technologies: Technologies
+    download_resume: Download Resume PDF
+    download_cv: Download CV PDF
+    view_cv: View CV
+    contact: Contact
+    rights: All rights reserved.
+    company: Company
+    founder: Founder & Director
+    website: Website
+    email: Email
+    industry: Industry
+    company_size: Company size
+    address: Address
+    founded: Founded
+    professional_experience: Professional Experience
+    work_experience: Work Experience
+    core_skills: Core Technical Skills
+    skills: Skills
+    tech_stack_label: Tech Stack
+    and: and
+    # {company} is substituted — keep the braces.
+    readme_at_company: "At **{company}**:"
+  months:
+    - January
+    - February
+    - March
+    - April
+    - May
+    - June
+    - July
+    - August
+    - September
+    - October
+    - November
+    - December

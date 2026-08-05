@@ -1,0 +1,17 @@
+{
+  "name": "devjcat-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "devjcat.com + CV/resume artifacts, generated from data/profile.yaml",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:pdf": "node build/build.mjs --pdf",
+    "check": "node build/build.mjs --check",
+    "translate": "node build/translate.mjs",
+    "translate:force": "node build/translate.mjs --force"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

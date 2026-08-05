@@ -1,0 +1,110 @@
+name: Build site
+
+# Everything published (pages, README, markdown CVs, PDFs) is generated from
+# data/profile.yaml. Edit that file, push, and this workflow regenerates and
+# commits the rest. data/translations/** is excluded from the trigger so the
+# bot's own commit cannot re-trigger the workflow.
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'data/**'
+      - '!data/translations/**'
+      - 'build/**'
+      - 'assets/css/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/site.yml'
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'build/**'
+      - 'assets/**'
+      - '*.html'
+      - 'README.md'
+  workflow_dispatch:
+    inputs:
+      force_translate:
+        description: Re-translate every language even if the source text did not change
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  # Pull requests only verify: generated files must match data/profile.yaml.
+  verify:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    # OLLAMA_API_KEY lives in this environment's secrets; its branch policy
+    # allows master, which is the only branch this job runs on.
+    environment: github-pages
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Ensure Chrome is available
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            google-chrome --version
+          else
+            echo "Installing Google Chrome for PDF rendering"
+            wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+            sudo apt-get update
+            sudo apt-get install -y ./google-chrome-stable_current_amd64.deb
+            rm google-chrome-stable_current_amd64.deb
+          fi
+
+      # Without OLLAMA_API_KEY the step is a no-op and untranslated languages
+      # are simply not published. If the provider errors the step is marked
+      # failed but the build continues with the cached translations.
+      - name: Translate (Ollama Cloud)
+        continue-on-error: true
+        env:
+          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          MODELS_MODEL: glm-5.2
+        run: |
+          if [ "${{ inputs.force_translate }}" = "true" ]; then
+            npm run translate:force
+          else
+            npm run translate
+          fi
+
+      - name: Generate pages, markdown and PDFs
+        run: npm run build:pdf
+
+      - name: Commit regenerated artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Nothing to commit — everything already in sync"
+          else
+            git commit -m "chore: regenerate site from data/profile.yaml [skip ci]"
+            git push
+          fi
