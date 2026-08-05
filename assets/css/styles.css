@@ -60,6 +60,25 @@ ul li {
 
 nav {
   margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+nav .lang-switch {
+  gap: 10px;
+}
+
+nav .lang-switch a {
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: #999;
+}
+
+nav .lang-switch a.active {
+  color: #0077cc;
 }
 
 nav ul {
