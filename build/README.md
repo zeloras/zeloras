@@ -45,7 +45,7 @@ npm ci && npm run build && npm run build:pdf
 | `data/translations/<lang>.yaml` | Machine translation cache. Regenerated when the English text changes. |
 | `build/build.mjs` | Orchestrator: renders artifacts, writes only what changed, drives PDFs. |
 | `build/lib/profile.mjs` | Loads the YAML and overlays a translation for one language. |
-| `build/lib/site.mjs` | The three HTML pages, per language, with nav + language switcher. |
+| `build/lib/site.mjs` | The three HTML pages, per language, with nav + language switcher. Team cards come from the `team` list in `data/profile.yaml`. |
 | `build/lib/docs.mjs` | `README.md`, `resume.md`, `cv.md`. |
 | `build/lib/print.mjs` | Self-contained print HTML behind the PDFs (no web fonts, renders offline). |
 | `build/lib/pdf.mjs` | Headless Chrome wrapper. |
@@ -95,8 +95,9 @@ cached translation, or stay unpublished if they never had one.
 
 Translations are cached by a SHA-256 of the translatable English strings, so a
 language is only re-translated when the source text actually changes. Field
-paths listed in `SKIP` (names, URLs, tech stacks, dates) are never sent for
-translation and always stay in English.
+paths listed in `SKIP` (names, URLs, photos, tech stacks, dates, team ids, and
+engagement labels such as External Partner) are never sent for translation and
+always stay in English.
 
 ## PDFs
 

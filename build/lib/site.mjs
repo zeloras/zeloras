@@ -142,10 +142,64 @@ ${profile.company.specialties.map((s) => `    <li>${inlineHtml(s)}</li>`).join('
   );
 }
 
+function teamMembers(source) {
+  return source.team?.length ? source.team : [{ id: 'person', from: 'person', page: 'cv' }];
+}
+
+function renderTeamCard({ member, localized, profile, source, lang, dir }) {
+  const asset = (p) => relUrl(dir, p);
+
+  if (member.from === 'person') {
+    const href = dirUrl(dir, langDir(source, lang, member.page || PAGES.cv));
+    return `  <a href="${href}" class="team-card">
+    <img class="team-avatar" src="${asset(source.person.photo)}" alt="${escapeHtml(source.person.name)}" />
+    <p class="team-name">${escapeHtml(source.person.name)}</p>
+    <p class="team-role">${escapeHtml(profile.person.title)}</p>
+    <p class="team-location">${escapeHtml(profile.person.location)}</p>
+    <span class="download">${escapeHtml(profile.ui.labels.view_cv)}</span>
+  </a>`;
+  }
+
+  const role = [localized.role, member.engagement].filter(Boolean).join(' · ');
+  const links = member.links ?? [];
+  const cvLink = links.find((link) => link.id === 'cv');
+  const profileLinks = links.filter((link) => link.id !== 'cv');
+  const linksHtml = profileLinks.length
+    ? `    <p class="team-links">
+${profileLinks
+  .map((link) => `      <a href="${escapeHtml(link.url)}" target="_blank">${escapeHtml(link.name)}</a>`)
+  .join('\n')}
+    </p>
+`
+    : '';
+  const cta = cvLink
+    ? `    <a href="${escapeHtml(cvLink.url)}" class="download" target="_blank">${escapeHtml(profile.ui.labels.view_cv)}</a>`
+    : '';
+
+  return `  <div class="team-card">
+    <img class="team-avatar" src="${asset(member.photo)}" alt="${escapeHtml(member.name)}" />
+    <p class="team-name">${escapeHtml(member.name)}</p>
+    <p class="team-role">${escapeHtml(role)}</p>
+    <p class="team-location">${escapeHtml(localized.location ?? member.location)}</p>
+${linksHtml}${cta}
+  </div>`;
+}
+
 export function renderTeam({ profile, source, lang }) {
   const dir = langDir(source, lang, PAGES.team);
   const asset = (p) => relUrl(dir, p);
-  const cvHref = dirUrl(dir, langDir(source, lang, PAGES.cv));
+  const cards = teamMembers(source)
+    .map((member, i) =>
+      renderTeamCard({
+        member,
+        localized: profile.team?.[i] ?? member,
+        profile,
+        source,
+        lang,
+        dir,
+      }),
+    )
+    .join('\n');
 
   const body = `<div class="site-header">
   <img class="logo" src="${asset(source.site.logo)}" alt="${escapeHtml(source.company.name)} logo" />
@@ -154,13 +208,7 @@ export function renderTeam({ profile, source, lang }) {
 <p class="tagline">${escapeHtml(profile.company.team_tagline)}</p>
 
 <div class="team-grid">
-  <a href="${cvHref}" class="team-card">
-    <img class="team-avatar" src="${asset(source.person.photo)}" alt="${escapeHtml(source.person.name)}" />
-    <p class="team-name">${escapeHtml(source.person.name)}</p>
-    <p class="team-role">${escapeHtml(profile.person.title)}</p>
-    <p class="team-location">${escapeHtml(profile.person.location)}</p>
-    <span class="download">${escapeHtml(profile.ui.labels.view_cv)}</span>
-  </a>
+${cards}
 </div>`;
 
   return shell(
