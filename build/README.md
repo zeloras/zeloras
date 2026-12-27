@@ -76,11 +76,16 @@ not code — set `MODELS_PROVIDER`:
 | --- | --- | --- | --- |
 | `ollama` *(default)* | `https://ollama.com/v1/chat/completions` | `gpt-oss:120b` | `OLLAMA_API_KEY` |
 | `ollama-local` | `http://localhost:11434/v1/chat/completions` | `gpt-oss:20b` | none |
-| `openrouter` | `https://openrouter.ai/api/v1/chat/completions` | `openai/gpt-4.1-mini` | `OPENROUTER_API_KEY` |
+| `openrouter` | `https://openrouter.ai/api/v1/chat/completions` | `openai/gpt-4o-mini` | `OPENROUTER_API_KEY` |
+| `openai` | `https://api.openai.com/v1/chat/completions` | `gpt-4o-mini` | `OPENAI_API_KEY` |
 | `custom` | `MODELS_ENDPOINT` | `MODELS_MODEL` | `MODELS_TOKEN` |
 
-`MODELS_MODEL`, `MODELS_ENDPOINT` and `MODELS_TOKEN` override the preset for any
-provider. CI uses `ollama` and reads the `OLLAMA_API_KEY` repository secret; run
+`MODELS_MODEL`, `MODELS_ENDPOINT` and `MODELS_TOKEN` override the preset for the
+primary provider. `OPENROUTER_MODEL` and `OPENAI_MODEL` override the fallback
+models. CI uses the default `ollama` path and reads `OLLAMA_API_KEY`,
+`OPENROUTER_API_KEY`, and `OPENAI_API_KEY`. If Ollama Cloud is missing a key or
+returns an error (`401`, `403`, `429`, `5xx`, or a network failure), translation
+falls back to OpenRouter and then OpenAI. Run
 `MODELS_PROVIDER=ollama-local npm run translate` to work against a local daemon
 instead.
 
@@ -112,8 +117,8 @@ CI installs Google Chrome if the runner image does not already have it.
 
 `.github/workflows/site.yml`:
 
-- **pull_request** → `npm run check`. Fails if the committed output does not
-  match `data/profile.yaml`.
+- **pull_request** → `npm test` and `npm run check`. Fails if the committed
+  output does not match `data/profile.yaml`.
 - **push to master / manual dispatch** → translate, build, render PDFs, commit
   the result back as `github-actions[bot]` with `[skip ci]`.
 

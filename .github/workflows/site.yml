@@ -47,13 +47,15 @@ jobs:
           node-version: '20'
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run check
 
   publish:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    # OLLAMA_API_KEY lives in this environment's secrets; its branch policy
-    # allows master, which is the only branch this job runs on.
+    # Translation keys live in this environment's secrets (or as repository
+    # secrets). The branch policy allows master, which is the only branch this
+    # job runs on.
     environment: github-pages
     permissions:
       contents: write
@@ -79,13 +81,16 @@ jobs:
             rm google-chrome-stable_current_amd64.deb
           fi
 
-      # Without OLLAMA_API_KEY the step is a no-op and untranslated languages
-      # are simply not published. If the provider errors the step is marked
-      # failed but the build continues with the cached translations.
-      - name: Translate (Ollama Cloud)
+      # Tries Ollama Cloud first, then OpenRouter, then OpenAI. Without any of
+      # those keys the step is a no-op and untranslated languages stay
+      # unpublished. If every provider errors the step is marked failed but the
+      # build continues with the cached translations.
+      - name: Translate
         continue-on-error: true
         env:
           OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           MODELS_MODEL: glm-5.2
         run: |
           if [ "${{ inputs.force_translate }}" = "true" ]; then
