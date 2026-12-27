@@ -141,6 +141,35 @@ company:
     address: Tbilisi 0160, Georgia
     founded: "2026"
 
+# Team page cards. Add a member here; renderTeam() iterates this list.
+# `from: person` reuses the founder profile (name, title, location, photo, CV).
+# External partners must set `engagement` (e.g. External Partner) so they are
+# never presented as employees or staff. Names, photos, URLs, ids, and
+# engagement labels are skipped by the translation pipeline.
+team:
+  - id: vitalii-gerasimov
+    from: person
+    page: cv
+  - id: mykola-ponych
+    name: Mykola Ponych
+    role: Cybersecurity & AI Enablement
+    engagement: External Partner
+    location: Berlin, Germany
+    photo: assets/images/mp.jpg
+    links:
+      - id: linkedin
+        name: LinkedIn
+        label: linkedin.com/in/ponich
+        url: https://www.linkedin.com/in/ponich/
+      - id: github
+        name: GitHub
+        label: github.com/ponich
+        url: https://github.com/ponich
+      - id: cv
+        name: CV
+        label: cv.ponich.com
+        url: https://cv.ponich.com
+
 # Rendered on cv/index.html ("Technical Skills") — keep group ids stable, they
 # are what the translation cache keys off.
 skills:

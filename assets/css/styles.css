@@ -201,6 +201,9 @@ nav a.active {
   border-radius: 12px;
   padding: 24px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
@@ -236,6 +239,19 @@ nav a.active {
   margin-bottom: 16px;
 }
 
+div.team-card .team-name {
+  color: #0077cc;
+}
+
+.team-links {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 0 0 12px;
+  font-size: 0.85em;
+}
+
 .section {
   margin-bottom: 20px;
 }
@@ -262,6 +278,10 @@ nav a.active {
   border-radius: 6px;
   font-size: 0.9em;
   text-decoration: none;
+}
+
+.team-card .download {
+  margin-top: auto;
 }
 
 .download:hover {
