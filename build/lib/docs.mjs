@@ -1,6 +1,7 @@
 import { GENERATED_NOTICE, fill, listSentence } from './util.mjs';
-import { currentJobs, langFile } from './profile.mjs';
-import { docHeadline, period } from './format.mjs';
+import { currentJobs } from './profile.mjs';
+import { cvSubjects, founderCv } from './cv.mjs';
+import { docHeadline, educationLines, period } from './format.mjs';
 
 const notice = `<!-- ${GENERATED_NOTICE} -->`;
 const HARD_BREAK = '  ';
@@ -73,76 +74,107 @@ ${findMe}
 `;
 }
 
-const contactBlock = (profile, source) => {
-  const links = source.person.links.map((l) => `[${l.name ?? l.id}](${l.url})`);
-  return `# ${source.person.name.toUpperCase()}
-**${profile.person.title_long}**${HARD_BREAK}
-${profile.person.location} | ${source.person.phone}${HARD_BREAK}
-${source.person.email} | ${links.join(' | ')}`;
+const contactBlock = (subject) => {
+  const links = (subject.links ?? []).map((l) => `[${l.name ?? l.id}](${l.url})`);
+  const identity = [subject.location, subject.phone].filter(Boolean).join(' | ');
+  const reach = [subject.email, ...links].filter(Boolean).join(' | ');
+  return `# ${subject.name.toUpperCase()}
+**${subject.title_long}**${HARD_BREAK}
+${identity}${HARD_BREAK}
+${reach}`;
 };
 
+const highlightLines = (subject) => {
+  if (subject.highlights?.length && subject.highlights[0]?.lead) {
+    return subject.highlights.map((h) => `- **${h.lead}:** ${h.text}`).join('\n');
+  }
+  const items = subject.achievements?.length ? subject.achievements : subject.highlights ?? [];
+  return items.map((item) => `- ${typeof item === 'string' ? item : item.text}`).join('\n');
+};
+
+const educationMd = (profile, education, { italicFocus = true } = {}) =>
+  education
+    .map((e) => {
+      const extra = educationLines(profile, e).slice(1);
+      const focus = italicFocus ? extra.map((line, i) => (i === 0 ? `*${line}*` : line)).join(HARD_BREAK + '\n') : extra.join(HARD_BREAK + '\n');
+      return `**${e.school}**${HARD_BREAK}\n${focus}`;
+    })
+    .join('\n\n');
+
 /** Compact, one-page-ish resume. */
-export function renderResumeMd({ profile, source }) {
+export function renderResumeMd({ profile, source, subject = founderCv(profile, source) }) {
   const s = profile.ui.sections;
   const l = profile.ui.labels;
 
-  const jobs = profile.experience
-    .map(
-      (job) => `**${job.role}**${HARD_BREAK}
-${docHeadline(profile, job)}
-${job.bullets.map((b) => `- ${b.text}`).join('\n')}`,
-    )
+  const jobs = subject.experience
+    .map((job) => {
+      const bullets = (job.bullets ?? []).map((b) => `- ${b.text}`).join('\n');
+      return `**${job.role}**${HARD_BREAK}
+${docHeadline(profile, job)}${bullets ? `\n${bullets}` : ''}`;
+    })
     .join('\n\n');
 
+  const highlights = highlightLines(subject);
+  const certifications = subject.certifications?.length
+    ? `\n## ${s.certifications.toUpperCase()}\n${subject.certifications.map((c) => `- **${c.issuer} (${c.year}):** ${c.items.join(', ')}`).join('\n')}\n`
+    : '';
+
   return `${notice}
-${contactBlock(profile, source)}
+${contactBlock(subject)}
 
 ## ${s.summary.toUpperCase()}
-${profile.person.summary.resume}
-
-${profile.person.highlights.map((h) => `- **${h.lead}:** ${h.text}`).join('\n')}
-
+${subject.summary.resume ?? subject.summary.site}
+${highlights ? `\n${highlights}\n` : '\n'}
 ## ${l.skills.toUpperCase()}
-${profile.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n')}
+${subject.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n')}
 
 ## ${l.work_experience.toUpperCase()}
 
 ${jobs}
-
-## ${s.certifications.toUpperCase()}
-${profile.certifications.map((c) => `- **${c.issuer} (${c.year}):** ${c.items.join(', ')}`).join('\n')}
-
+${certifications}
 ## ${s.education.toUpperCase()}
-${profile.education.map((e) => `**${e.school}**${HARD_BREAK}\n*${e.focus}*`).join('\n\n')}
+${educationMd(profile, subject.education)}
 
 ## ${s.languages.toUpperCase()}
-${profile.languages.map((x) => `- **${x.name}:** ${x.level}`).join('\n')}
+${subject.languages.map((x) => `- **${x.name}:** ${x.level}`).join('\n')}
 `;
 }
 
 /** Long-form CV with per-bullet leads and tech stacks. */
-export function renderCvMd({ profile, source }) {
+export function renderCvMd({ profile, source, subject = founderCv(profile, source) }) {
   const s = profile.ui.sections;
   const l = profile.ui.labels;
 
-  const jobs = profile.experience
+  const jobs = subject.experience
     .map((job) => {
       const head = `**${job.role}**${HARD_BREAK}\n${docHeadline(profile, job)}${HARD_BREAK}`;
       const intro = job.summary ? `\n${job.summary}\n\n` : '\n';
-      const bullets = job.bullets.map((b) => `* **${b.lead}:** ${b.text}`).join('\n');
+      const bullets = (job.bullets ?? []).map((b) => `* **${b.lead}:** ${b.text}`).join('\n');
       const tech = job.tech?.length ? `\n* **${l.tech_stack_label}:** ${job.tech.join(', ')}.` : '';
-      return `${head}${intro}${bullets}${tech}`;
+      return `${head}${intro}${bullets}${tech}`.replace(/\n+$/, '');
     })
     .join('\n\n');
 
+  const summary = Array.isArray(subject.summary.cv)
+    ? subject.summary.cv.join('\n\n')
+    : (subject.summary.cv ?? subject.summary.site ?? '');
+
+  const achievements = subject.achievements?.length
+    ? `\n## ${(s.achievements ?? 'Key Achievements').toUpperCase()}\n${subject.achievements.map((item) => `- ${typeof item === 'string' ? item : item.text}`).join('\n')}\n`
+    : '';
+
+  const certifications = subject.certifications?.length
+    ? `\n## ${s.certifications.toUpperCase()}\n${subject.certifications.map((c) => `* **${c.issuer} (${c.year}):** ${c.items.join(' | ')}`).join('\n')}\n`
+    : '';
+
   return `${notice}
-${contactBlock(profile, source)}
+${contactBlock(subject)}
 
 ## ${s.summary.toUpperCase()}
-${profile.person.summary.cv.join('\n\n')}
-
+${summary}
+${achievements}
 ## ${l.core_skills.toUpperCase()}
-${profile.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n')}
+${subject.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n')}
 
 ---
 
@@ -151,21 +183,19 @@ ${profile.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n'
 ${jobs}
 
 ---
-
-## ${s.certifications.toUpperCase()}
-${profile.certifications.map((c) => `* **${c.issuer} (${c.year}):** ${c.items.join(' | ')}`).join('\n')}
-
+${certifications}
 ## ${s.education.toUpperCase()}
-${profile.education.map((e) => `**${e.school}**${HARD_BREAK}\n*${e.focus}*`).join('\n\n')}
+${educationMd(profile, subject.education)}
 
 ## ${s.languages.toUpperCase()}
-${profile.languages.map((x) => `**${x.name}:** ${x.level}`).join(' | ')}
+${subject.languages.map((x) => `**${x.name}:** ${x.level}`).join(' | ')}
 `;
 }
 
-export const docFiles = ({ profile, source, lang }) => [
-  { path: langFile(source, lang, 'assets/artifacts/resume.md'), text: renderResumeMd({ profile, source }) },
-  { path: langFile(source, lang, 'assets/artifacts/cv.md'), text: renderCvMd({ profile, source }) },
-];
+export const docFiles = ({ profile, source, lang }) =>
+  cvSubjects(profile, source, lang).flatMap((subject) => [
+    { path: subject.artifacts.resume, text: renderResumeMd({ profile, source, subject }) },
+    { path: subject.artifacts.cv, text: renderCvMd({ profile, source, subject }) },
+  ]);
 
 export { period };

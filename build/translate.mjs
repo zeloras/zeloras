@@ -182,10 +182,21 @@ const SKIP = [
   'team.*.id',
   'team.*.from',
   'team.*.page',
+  'team.*.slug',
   'team.*.name',
+  'team.*.email',
   'team.*.engagement',
   'team.*.photo',
   'team.*.links',
+  'team.*.skills.*.id',
+  'team.*.skills.*.items',
+  'team.*.experience.*.company',
+  'team.*.experience.*.start',
+  'team.*.experience.*.end',
+  'team.*.experience.*.remote',
+  'team.*.experience.*.tech',
+  'team.*.education.*.start',
+  'team.*.education.*.end',
   'company.name',
   'company.details.founder',
   'company.details.website',
@@ -329,7 +340,7 @@ const systemPrompt = (language) => `You localise a senior software engineer's CV
 Rules:
 - Reply with a single JSON object and nothing else.
 - Copy every key verbatim; translate only the values.
-- Keep untranslated: technology, framework, product and company names (Python, LangGraph, MCP, RAG, Claude API, Improvado, devjcat LLC, ...), acronyms (LLM, API, SaaS, B2B, IC, PR, CI/CD, DRF), personal names, and legal engagement labels such as External Partner and Independent Contractor.
+- Keep untranslated: technology, framework, product and company names (Python, LangGraph, MCP, RAG, Claude API, Improvado, devjcat LLC, ...), acronyms (LLM, API, SaaS, B2B, IC, PR, CI/CD, DRF), personal names unless a locale overlay already supplies a natural transliteration, and legal engagement labels such as External Partner and Independent Contractor.
 - Preserve Markdown emphasis (**bold**), punctuation, and placeholders in curly braces such as {company}, {location}, {roles} exactly as they appear.
 - Keep the professional, concise register of a CV. Do not add, drop or reorder information.
 - Month names must be the natural ${language} month names.`;

@@ -1,10 +1,18 @@
 {
-  "assets/pdf/resume.pdf": "63b3049ee59729c5e499a4f5c8699976f2d8fa3d325bf236339165d3c3f8c73d",
-  "assets/pdf/cv.pdf": "4c19fb4535c65fd72ecb6bfdbafb96e4ff885487c7dbe4bbd3216bedb9489530",
-  "assets/pdf/resume.ru.pdf": "e48d7631bbe2f72bdf425a7ef8d3e518c9c29efee72b53bb316480351a81cb88",
-  "assets/pdf/cv.ru.pdf": "e1a087bf95c04d64e9d092feefaca2f501f7b11b336c075dea09e183cf8ef45c",
-  "assets/pdf/resume.de.pdf": "35c106bf3c91773b5db74e0b0b36eab4846c9b071e234889440098a31e4f4e48",
-  "assets/pdf/cv.de.pdf": "423efe3d7c2f24cf2320c738de63f8f6da9cb5af7b35f1600c17b87904544e20",
-  "assets/pdf/resume.es.pdf": "c499247bcbb26629709c001b43c10a5694ec8617f988fd072ef193e9de1d658c",
-  "assets/pdf/cv.es.pdf": "9226801ac45f963fafd3e785eba7d7d7078ed9ac0d802f710f86bf84d224fc72"
+  "assets/pdf/resume.pdf": "639f7cbb9bc346d88983cf85f38a058aedf555a9435fe6f8941f6802f932c8de",
+  "assets/pdf/cv.pdf": "7f50a8c6b17cfcce4f76d6dbd5d787a693f54c3d9bb4cdd9f66063382fbd341c",
+  "assets/pdf/resume.ponich.pdf": "b047ced0d63a3f26ceb99a3653e4b79b940a65243373f817357d3ef8fa4dc916",
+  "assets/pdf/cv.ponich.pdf": "c284a422cf8b41c4a9f7a1a0837e2961591307436693067922c6bc0333c73dca",
+  "assets/pdf/resume.ru.pdf": "cdfae614102fe60567fb3129be510e432161bcc415bfb3ed989821e4f2286c86",
+  "assets/pdf/cv.ru.pdf": "2f330923a2602a8d915f7c25cfc887ba69909da7d41618e2045c1e7a2a48de83",
+  "assets/pdf/resume.ponich.ru.pdf": "44af752dd8bbc1dbfebcd5b588b684c21b231574431221eda4ef1c275dc65784",
+  "assets/pdf/cv.ponich.ru.pdf": "3af4f80b235aaac2c9b9663a34f6405f6e345396fcd10e27f26ff62ef16f5883",
+  "assets/pdf/resume.de.pdf": "8f1f15d4570364aebc81f69c270c817020db7c7fdcfc8e656830f652a5456a9f",
+  "assets/pdf/cv.de.pdf": "67baa29b2466a6cf352dbace1b28d36338e916f5f64f96eb5de09df40bfa520e",
+  "assets/pdf/resume.ponich.de.pdf": "71e7451038596bfa95b306b4362d0895d45ddaa6b23716a53a6913410cef001b",
+  "assets/pdf/cv.ponich.de.pdf": "b065a012a4143b234ee20c4996ec1ddbf73578382df409077140438f203ead21",
+  "assets/pdf/resume.es.pdf": "55dafb1a9b3f6e331d539b72feb757ce6f772441639bddbce99fff9e269a5ae0",
+  "assets/pdf/cv.es.pdf": "f31074439767856051fae08cf856723c6407de36be5ae05022f44d2b20d6d195",
+  "assets/pdf/resume.ponich.es.pdf": "58006697b26735182e424a875168c0a5de2c9c83a55ef3cea24fdcba2beb39df",
+  "assets/pdf/cv.ponich.es.pdf": "d7c0d43af661067e0a271bc32cedd56a9f9e1d22565046db47aa43e510ea7a6b"
 }

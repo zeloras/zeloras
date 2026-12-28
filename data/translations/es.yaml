@@ -65,8 +65,8 @@ person:
 company:
   subtitle: Consultoría Boutique de Tecnología B2B
   tagline: >-
-    Ingeniería de software personalizada, integración de AI y soluciones avanzadas de TI para
-    negocios globales.
+    Ingeniería de software personalizada, integración de AI, ciberseguridad preventiva y
+    soluciones avanzadas de TI para negocios globales.
   team_tagline: Conoce a las personas detrás de devjcat LLC.
   overview:
     - >-
@@ -84,9 +84,15 @@ company:
     - >-
       Operando completamente de forma remota, ofrecemos servicios dedicados de contratación y
       consultoría B2B a clientes empresariales en el Reino Unido, Europa y en todo el mundo.
+    - >-
+      También ofrecemos ciberseguridad asistida por IA y protección preventiva de infraestructura:
+      auditoría de vulnerabilidades asistida por LLM, actualizaciones preventivas de
+      infraestructura y parches de seguridad, junto con el mantenimiento continuo de la
+      infraestructura.
   specialties:
     - Desarrollo de Software Personalizado
     - Inteligencia Artificial e Integraciones LLM
+    - Ciberseguridad asistida por IA y protección preventiva de infraestructura
     - Python (Django), Node.js y frameworks frontend modernos
     - Arquitectura Técnica y Consultoría de TI
     - Contratación de Ingeniería B2B
@@ -98,6 +104,102 @@ team:
   - null
   - role: Ciberseguridad y Habilitación de IA
     location: Berlín, Alemania
+    title: >-
+      Software Engineer, AI Enablement Lead & External Partner — Ciberseguridad y Habilitación de IA
+      (devjcat LLC)
+    title_long: >-
+      Software Engineer, AI Enablement Lead & External Partner — Ciberseguridad y Habilitación de IA
+      (devjcat LLC)
+    summary:
+      site: >-
+        Software Engineer y AI Enablement Lead con sede en Berlín, Alemania. External Partner en
+        devjcat LLC para Ciberseguridad y Habilitación de IA. Actualmente AI Enablement Lead y
+        Software Engineer en InStaff & Jobs GmbH. Experiencia full-stack en TypeScript, Angular,
+        NestJS, PHP, C# y AWS, incluyendo microservicios en la nube, diseño de APIs, ingeniería
+        asistida por IA y ciberseguridad preventiva con parches de vulnerabilidades.
+      resume: >-
+        Software Engineer y AI Enablement Lead en Berlín, Alemania. External Partner en devjcat LLC
+        para Ciberseguridad y Habilitación de IA, con experiencia full-stack en TypeScript,
+        Angular, NestJS, PHP, C# y AWS.
+      cv:
+        - >-
+          Software Engineer y AI Enablement Lead con sede en Berlín, Alemania. External Partner en
+          devjcat LLC para Ciberseguridad y Habilitación de IA. Actualmente AI Enablement Lead y
+          Software Engineer en InStaff & Jobs GmbH.
+        - >-
+          Experiencia full-stack en TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C# (.NET /
+          ASP.NET Core) y AWS, incluyendo sistemas documentales en la nube, integración de
+          microservicios y APIs claras. También trabaja en ingeniería asistida por IA y
+          ciberseguridad preventiva, incluyendo parches de vulnerabilidades.
+    achievements:
+      - Modularizó componentes centrales de la aplicación en paquetes reutilizables, acelerando el desarrollo.
+      - Optimizó las canalizaciones de compilación y empaquetado, mejorando de forma notable la velocidad de build.
+      - Integró soluciones de IA para asistencia documental, navegación/búsqueda del sistema y generación de imágenes.
+      - Diseñó y mantuvo la integración de microservicios en AWS y APIs claras.
+    skills:
+      - label: Idiomas
+      - label: Marcos Frontend
+      - label: Backend y APIs
+      - label: Nube, DevOps y Bases de Datos
+      - label: IA y ciberseguridad preventiva
+    experience:
+      - role: AI Enablement Lead
+        location: Berlín, Alemania
+      - role: Software Engineer
+        location: Berlín, Alemania
+      - role: Software Engineer
+        location: Odesa
+        bullets:
+          - lead: Sistema documental minorista
+            text: Desarrolló un sistema minorista en la nube para gestión documental y registro.
+          - lead: Del frontend a microservicios
+            text: Empezó como desarrollador frontend y después gestionó microservicios para la integración del frontend con AWS.
+          - lead: Mantenimiento
+            text: Responsable de actualizaciones de software, dependencias y paquetes.
+      - role: Full Stack Developer
+        location: Berlín
+        bullets:
+          - lead: Sistema de evaluación crediticia
+            text: >-
+              Dirigió el desarrollo de un sistema interno para evaluar la solvencia y recomendar
+              productos de crédito.
+          - lead: Arquitectura
+            text: Optimizó soluciones existentes y participó en decisiones de arquitectura.
+      - role: Full Stack Developer
+        location: Odesa
+        bullets:
+          - lead: Logística médica
+            text: >-
+              Participó en el desarrollo de un sistema interno para organizar reuniones y
+              conferencias en el sector de logística médica.
+      - role: Full Stack Developer
+        location: Kiev
+        bullets:
+          - lead: Automatización de procesos
+            text: Desarrollador principal de automatización de procesos de negocio en una empresa inmobiliaria.
+          - lead: Sincronización con CRM
+            text: >-
+              Construyó sincronización bidireccional de datos de clientes con CRM y herramientas
+              de automatización del embudo de ventas.
+      - role: Full Stack Developer
+        location: San Petersburgo
+        bullets:
+          - lead: Entrega en startup
+            text: >-
+              Trabajó en una startup creando sitios web de negocio, tiendas en línea y
+              automatización del embudo de ventas.
+          - lead: Integraciones de terceros
+            text: Integró servicios de terceros (marketplaces, mailing, analítica).
+    education:
+      - school: Colegio Profesional de Kiev, Kiev
+        focus: Grado asociado en Tecnología Informática
+    languages:
+      - name: Ucraniano
+        level: Nativo
+      - name: Ruso
+        level: Nativo
+      - name: Inglés
+        level: Profesional / Intermedio
 skills:
   - label: Idiomas
   - label: IA y Marcos Agentes
@@ -300,6 +402,7 @@ ui:
     education: Educación
     certifications: Certificaciones
     languages: Idiomas
+    achievements: Logros clave
     interests: Intereses
     current_work: Trabajo Actual
     tech_stack: Tecnologías

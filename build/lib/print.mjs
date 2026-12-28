@@ -1,5 +1,6 @@
 import { GENERATED_NOTICE, escapeHtml, inlineHtml } from './util.mjs';
-import { docHeadline, metaLine } from './format.mjs';
+import { founderCv } from './cv.mjs';
+import { docHeadline, educationLines, metaLine } from './format.mjs';
 
 /**
  * Print-ready HTML for the PDF documents. Deliberately self-contained: no web
@@ -47,20 +48,20 @@ const section = (title, inner) => `  <section class="avoid-break">
 ${inner}
   </section>`;
 
-function header(profile, source) {
-  const links = source.person.links.map(
+function header(subject) {
+  const links = (subject.links ?? []).map(
     (l) => `<a href="${l.url}">${escapeHtml(l.label)}</a>`,
   );
-  const contact = [profile.person.location, source.person.phone, source.person.email, ...links].join(
-    ' &nbsp;·&nbsp; ',
-  );
-  return `  <h1>${escapeHtml(source.person.name)}</h1>
-  <p class="title">${escapeHtml(profile.person.title_long)}</p>
+  const contact = [subject.location, subject.phone, subject.email, ...links]
+    .filter(Boolean)
+    .join(' &nbsp;·&nbsp; ');
+  return `  <h1>${escapeHtml(subject.name)}</h1>
+  <p class="title">${escapeHtml(subject.title_long)}</p>
   <p class="contact">${contact}</p>`;
 }
 
 function jobBlock(profile, job, { detailed }) {
-  const bullets = job.bullets
+  const bullets = (job.bullets ?? [])
     .map((b) =>
       detailed
         ? `      <li><strong>${escapeHtml(b.lead)}:</strong> ${inlineHtml(b.text)}</li>`
@@ -82,50 +83,71 @@ function jobBlock(profile, job, { detailed }) {
       <span class="job-when">${escapeHtml(metaLine(profile, job).split(' · ')[0])}</span>
     </div>
     <div class="job-where">${escapeHtml(where)}</div>
-${intro}    <ul>
-${bullets}
-    </ul>
+${intro}${bullets ? `    <ul>\n${bullets}\n    </ul>\n` : ''}
 ${tech}  </div>`;
 }
 
-export function renderPrintHtml({ profile, source, variant }) {
+export function renderPrintHtml({ profile, source, variant, subject = founderCv(profile, source) }) {
   const detailed = variant === 'cv';
   const s = profile.ui.sections;
   const l = profile.ui.labels;
 
-  const summary = detailed
-    ? profile.person.summary.cv.map((p) => `    <p>${inlineHtml(p)}</p>`).join('\n')
-    : [
-        `    <p>${inlineHtml(profile.person.summary.resume)}</p>`,
-        '    <ul>',
-        ...profile.person.highlights.map(
-          (h) => `      <li><strong>${escapeHtml(h.lead)}:</strong> ${inlineHtml(h.text)}</li>`,
-        ),
-        '    </ul>',
-      ].join('\n');
+  const summaryParagraphs = detailed
+    ? (Array.isArray(subject.summary.cv) ? subject.summary.cv : [subject.summary.cv ?? subject.summary.site])
+    : [subject.summary.resume ?? subject.summary.site];
+
+  const highlightItems = subject.highlights?.length && subject.highlights[0]?.lead
+    ? subject.highlights.map(
+        (h) => `      <li><strong>${escapeHtml(h.lead)}:</strong> ${inlineHtml(h.text)}</li>`,
+      )
+    : (subject.achievements ?? []).map(
+        (item) => `      <li>${inlineHtml(typeof item === 'string' ? item : item.text)}</li>`,
+      );
+
+  const summary = [
+    ...summaryParagraphs.filter(Boolean).map((p) => `    <p>${inlineHtml(p)}</p>`),
+    ...(!detailed && highlightItems.length ? ['    <ul>', ...highlightItems, '    </ul>'] : []),
+  ].join('\n');
+
+  const achievements =
+    detailed && subject.achievements?.length
+      ? `    <ul>
+${subject.achievements
+  .map((item) => `      <li>${inlineHtml(typeof item === 'string' ? item : item.text)}</li>`)
+  .join('\n')}
+    </ul>`
+      : '';
 
   const skills = `    <ul>
-${profile.skills
+${subject.skills
   .map((g) => `      <li><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.items.join(', '))}</li>`)
   .join('\n')}
     </ul>`;
 
-  const experience = profile.experience.map((job) => jobBlock(profile, job, { detailed })).join('\n');
+  const experience = subject.experience.map((job) => jobBlock(profile, job, { detailed })).join('\n');
 
-  const certifications = `    <ul>
-${profile.certifications
+  const certifications = subject.certifications?.length
+    ? `    <ul>
+${subject.certifications
   .map(
     (c) =>
       `      <li><strong>${escapeHtml(c.issuer)} (${escapeHtml(c.year)}):</strong> ${escapeHtml(c.items.join(' · '))}</li>`,
   )
   .join('\n')}
-    </ul>`;
+    </ul>`
+    : '';
 
-  const education = profile.education
-    .map((e) => `    <p><strong>${escapeHtml(e.school)}</strong><br /><span class="muted">${escapeHtml(e.focus)}</span></p>`)
+  const education = subject.education
+    .map((e) => {
+      const extra = educationLines(profile, e)
+        .slice(1)
+        .map((line) => `<span class="muted">${escapeHtml(line)}</span>`)
+        .join('<br />');
+      return `    <p><strong>${escapeHtml(e.school)}</strong><br />${extra}</p>`;
+    })
     .join('\n');
 
-  const languages = `    <p>${profile.languages
+  const languages = `    <p>${subject.languages
     .map((x) => `<strong>${escapeHtml(x.name)}:</strong> ${escapeHtml(x.level)}`)
     .join(' &nbsp;·&nbsp; ')}</p>`;
 
@@ -134,16 +156,15 @@ ${profile.certifications
 <html lang="${profile.lang}">
 <head>
   <meta charset="UTF-8" />
-  <title>${escapeHtml(source.person.name)} — ${escapeHtml(variant.toUpperCase())}</title>
+  <title>${escapeHtml(subject.name)} — ${escapeHtml(variant.toUpperCase())}</title>
   <style>${CSS}</style>
 </head>
 <body>
-${header(profile, source)}
+${header(subject)}
 ${section(s.summary, summary)}
-${section(detailed ? l.core_skills : l.skills, skills)}
+${achievements ? `${section(s.achievements ?? 'Key Achievements', achievements)}\n` : ''}${section(detailed ? l.core_skills : l.skills, skills)}
 ${section(detailed ? l.professional_experience : l.work_experience, experience)}
-${section(s.certifications, certifications)}
-${section(s.education, education)}
+${certifications ? `${section(s.certifications, certifications)}\n` : ''}${section(s.education, education)}
 ${section(s.languages, languages)}
 </body>
 </html>
