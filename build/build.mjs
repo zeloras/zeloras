@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
  * Generates every published artifact from data/profile.yaml:
- *   - site pages   index.html, team/, cv/  (+ /<lang>/ for each extra language)
- *   - markdown     README.md, assets/artifacts/{resume,cv}[.<lang>].md
- *   - PDFs         assets/pdf/{resume,cv}[.<lang>].pdf            (--pdf)
+ *   - site pages   index.html, team/, cv/, cv/<partner>/  (+ /<lang>/ for each extra language)
+ *   - markdown     README.md, assets/artifacts/{resume,cv}[.<partner>][.<lang>].md
+ *   - PDFs         assets/pdf/{resume,cv}[.<partner>][.<lang>].pdf            (--pdf)
  *
  *   node build/build.mjs            write everything except PDFs
  *   node build/build.mjs --pdf      also (re)generate PDFs that changed
@@ -11,9 +11,10 @@
  */
 import fs from 'node:fs';
 import { abs, readIfExists, sha256, writeFile } from './lib/util.mjs';
-import { isDefaultLang, languages, loadProfile, loadSource, langFile } from './lib/profile.mjs';
+import { isDefaultLang, languages, loadProfile, loadSource } from './lib/profile.mjs';
 import { sitePages } from './lib/site.mjs';
 import { docFiles, renderReadme } from './lib/docs.mjs';
+import { cvSubjects } from './lib/cv.mjs';
 import { renderPrintHtml } from './lib/print.mjs';
 import { findChrome, printToPdf } from './lib/pdf.mjs';
 
@@ -57,13 +58,16 @@ async function buildPdfs() {
 
   for (const lang of langs) {
     const profile = loadProfile(lang);
-    for (const variant of ['resume', 'cv']) {
-      const html = renderPrintHtml({ profile, source, variant });
-      const pdfPath = langFile(source, lang, `assets/pdf/${variant}.pdf`);
-      const htmlPath = `build/.tmp/${variant}.${lang}.html`;
-      next[pdfPath] = sha256(html);
-      const unchanged = manifest[pdfPath] === next[pdfPath] && fs.existsSync(abs(pdfPath));
-      jobs.push({ pdfPath, htmlPath, html, unchanged });
+    for (const subject of cvSubjects(profile, source, lang)) {
+      for (const variant of ['resume', 'cv']) {
+        const html = renderPrintHtml({ profile, source, variant, subject });
+        const pdfPath = subject.pdf[variant];
+        const stem = subject.slug ? `${variant}.${subject.slug}` : variant;
+        const htmlPath = `build/.tmp/${stem}.${lang}.html`;
+        next[pdfPath] = sha256(html);
+        const unchanged = manifest[pdfPath] === next[pdfPath] && fs.existsSync(abs(pdfPath));
+        jobs.push({ pdfPath, htmlPath, html, unchanged });
+      }
     }
   }
 

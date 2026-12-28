@@ -33,3 +33,10 @@ export function docHeadline(profile, job) {
 }
 
 export const skillLine = (group) => `${group.label}: ${group.items.join(', ')}`;
+
+/** Education line: school, focus, and optional dates. */
+export function educationLines(profile, entry) {
+  const lines = [entry.school, entry.focus].filter(Boolean);
+  if (entry.start || entry.end) lines.push(period(profile, entry));
+  return lines;
+}

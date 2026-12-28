@@ -4,10 +4,10 @@ Everything published from this repository is generated from a single file:
 **[`data/profile.yaml`](../data/profile.yaml)**.
 
 ```
-data/profile.yaml ──┬─► index.html, team/, cv/            (+ /ru/, /de/, /es/)
+data/profile.yaml ──┬─► index.html, team/, cv/, cv/<partner>/   (+ /ru/, /de/, /es/)
                     ├─► README.md                          (GitHub profile)
-                    ├─► assets/artifacts/{resume,cv}[.<lang>].md
-                    └─► assets/pdf/{resume,cv}[.<lang>].pdf
+                    ├─► assets/artifacts/{resume,cv}[.<partner>][.<lang>].md
+                    └─► assets/pdf/{resume,cv}[.<partner>][.<lang>].pdf
                           ▲
 data/translations/<lang>.yaml (generated, cached by source hash)
 ```
@@ -45,7 +45,8 @@ npm ci && npm run build && npm run build:pdf
 | `data/translations/<lang>.yaml` | Machine translation cache. Regenerated when the English text changes. |
 | `build/build.mjs` | Orchestrator: renders artifacts, writes only what changed, drives PDFs. |
 | `build/lib/profile.mjs` | Loads the YAML and overlays a translation for one language. |
-| `build/lib/site.mjs` | The three HTML pages, per language, with nav + language switcher. Team cards come from the `team` list in `data/profile.yaml`. |
+| `build/lib/site.mjs` | HTML pages, per language, with nav + language switcher. Team cards come from the `team` list in `data/profile.yaml`. A member with `page` (for example `cv/ponich`) gets a matching CV in every locale. |
+| `build/lib/cv.mjs` | Normalizes the founder CV and any partner CVs for HTML, markdown, and PDF renderers. |
 | `build/lib/docs.mjs` | `README.md`, `resume.md`, `cv.md`. |
 | `build/lib/print.mjs` | Self-contained print HTML behind the PDFs (no web fonts, renders offline). |
 | `build/lib/pdf.mjs` | Headless Chrome wrapper. |

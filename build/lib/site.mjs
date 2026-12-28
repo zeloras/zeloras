@@ -1,6 +1,7 @@
 import { GENERATED_NOTICE, dirUrl, escapeHtml, inlineHtml, relUrl } from './util.mjs';
-import { langDir, langFile } from './profile.mjs';
-import { metaLine } from './format.mjs';
+import { langDir } from './profile.mjs';
+import { educationLines, metaLine } from './format.mjs';
+import { cvSubjects, founderCv } from './cv.mjs';
 
 const PAGES = { home: '', team: 'team', cv: 'cv' };
 
@@ -10,12 +11,11 @@ const indent = (html, pad) =>
     .map((line) => (line.trim() ? pad + line : line))
     .join('\n');
 
-function head({ profile, source, lang, dir, title, description }) {
+function head({ profile, source, lang, dir, pagePath, title, description }) {
   const asset = (p) => relUrl(dir, p);
-  const page = Object.entries(PAGES).find(([, d]) => d === dir.split('/').slice(-1)[0])?.[0];
   const alternates = (source.site.languages ?? [])
     .map((code) => {
-      const target = langDir(source, code, PAGES[page] ?? '');
+      const target = langDir(source, code, pagePath);
       const href = `${source.site.base_url.replace(/\/$/, '')}/${target === '.' ? '' : `${target}/`}`;
       return `  <link rel="alternate" hreflang="${code}" href="${href}" />`;
     })
@@ -36,7 +36,7 @@ ${alternates}
 </head>`;
 }
 
-function nav({ profile, source, lang, dir, active }) {
+function nav({ profile, source, lang, dir, active, pagePath }) {
   const item = (key, label) => {
     const href = dirUrl(dir, langDir(source, lang, PAGES[key]));
     const cls = key === active ? ' class="active"' : '';
@@ -51,7 +51,7 @@ function nav({ profile, source, lang, dir, active }) {
       <ul class="lang-switch">
 ${langs
   .map((code) => {
-    const href = dirUrl(dir, langDir(source, code, PAGES[active]));
+    const href = dirUrl(dir, langDir(source, code, pagePath));
     const cls = code === lang ? ' class="active"' : '';
     const label = source.site.language_names?.[code] ?? code;
     return `        <li><a href="${href}"${cls} hreflang="${code}" title="${escapeHtml(label)}">${code.toUpperCase()}</a></li>`;
@@ -132,10 +132,11 @@ ${profile.company.specialties.map((s) => `    <li>${inlineHtml(s)}</li>`).join('
         source,
         lang,
         dir,
+        pagePath: PAGES.home,
         title: `${source.company.name} — ${profile.company.subtitle}`,
         description: profile.company.tagline,
       }),
-      nav: nav({ profile, source, lang, dir, active: 'home' }),
+      nav: nav({ profile, source, lang, dir, active: 'home', pagePath: PAGES.home }),
       footer: footer(profile, source),
     },
     body,
@@ -161,9 +162,11 @@ function renderTeamCard({ member, localized, profile, source, lang, dir }) {
   }
 
   const role = [localized.role, member.engagement].filter(Boolean).join(' · ');
+  const displayName = localized.name ?? member.name;
   const links = member.links ?? [];
-  const cvLink = links.find((link) => link.id === 'cv');
-  const profileLinks = links.filter((link) => link.id !== 'cv');
+  const internalCv = member.page ? dirUrl(dir, langDir(source, lang, member.page)) : '';
+  const externalCv = links.find((link) => link.id === 'cv');
+  const profileLinks = links.filter((link) => link.id !== 'cv' && link.id !== 'website');
   const linksHtml = profileLinks.length
     ? `    <p class="team-links">
 ${profileLinks
@@ -172,13 +175,18 @@ ${profileLinks
     </p>
 `
     : '';
-  const cta = cvLink
-    ? `    <a href="${escapeHtml(cvLink.url)}" class="download" target="_blank">${escapeHtml(profile.ui.labels.view_cv)}</a>`
+  const cvHref = internalCv || externalCv?.url || '';
+  const cvExternal = !internalCv && Boolean(externalCv);
+  const nameHtml = cvHref
+    ? `<a href="${escapeHtml(cvHref)}"${cvExternal ? ' target="_blank"' : ''}>${escapeHtml(displayName)}</a>`
+    : escapeHtml(displayName);
+  const cta = cvHref
+    ? `    <a href="${escapeHtml(cvHref)}" class="download"${cvExternal ? ' target="_blank"' : ''}>${escapeHtml(profile.ui.labels.view_cv)}</a>`
     : '';
 
   return `  <div class="team-card">
-    <img class="team-avatar" src="${asset(member.photo)}" alt="${escapeHtml(member.name)}" />
-    <p class="team-name">${escapeHtml(member.name)}</p>
+    <img class="team-avatar" src="${asset(member.photo)}" alt="${escapeHtml(displayName)}" />
+    <p class="team-name">${nameHtml}</p>
     <p class="team-role">${escapeHtml(role)}</p>
     <p class="team-location">${escapeHtml(localized.location ?? member.location)}</p>
 ${linksHtml}${cta}
@@ -218,60 +226,100 @@ ${cards}
         source,
         lang,
         dir,
+        pagePath: PAGES.team,
         title: `${profile.ui.nav.team} | ${source.company.name}`,
         description: profile.company.team_tagline,
       }),
-      nav: nav({ profile, source, lang, dir, active: 'team' }),
+      nav: nav({ profile, source, lang, dir, active: 'team', pagePath: PAGES.team }),
       footer: footer(profile, source),
     },
     body,
   );
 }
 
-export function renderCv({ profile, source, lang }) {
-  const dir = langDir(source, lang, PAGES.cv);
+export function renderCv({ profile, source, lang, subject = founderCv(profile, source, lang) }) {
+  const dir = langDir(source, lang, subject.page);
   const asset = (p) => relUrl(dir, p);
   const label = profile.ui.labels;
 
   const contacts = [
-    `<a href="mailto:${source.person.email}">${source.person.email}</a>`,
-    ...source.person.links.map((l) => `<a href="${l.url}" target="_blank">${escapeHtml(l.label)}</a>`),
-  ].join(' | ');
+    subject.email ? `<a href="mailto:${subject.email}">${subject.email}</a>` : '',
+    ...subject.links.map((l) => `<a href="${l.url}" target="_blank">${escapeHtml(l.label)}</a>`),
+  ]
+    .filter(Boolean)
+    .join(' | ');
 
   const job = (entry) => {
-    const bullets = entry.bullets.map((b) => `      <li>${inlineHtml(b.text)}</li>`);
+    const bullets = (entry.bullets ?? []).map((b) => `      <li>${inlineHtml(b.text)}</li>`);
     if (entry.tech?.length) {
       bullets.push(
         `      <li><strong>${escapeHtml(label.technologies)}:</strong> ${escapeHtml(entry.tech.join(', '))}</li>`,
       );
     }
+    const list = bullets.length
+      ? `    <ul>
+${bullets.join('\n')}
+    </ul>`
+      : '';
     return `  <div class="subsection">
     <p class="job-title">${escapeHtml(entry.role)} — ${escapeHtml(entry.company)}</p>
-    <p class="job-meta">${escapeHtml(metaLine(profile, entry))}</p>
-    <ul>
-${bullets.join('\n')}
-    </ul>
+    <p class="job-meta">${escapeHtml(metaLine(profile, entry))}</p>${list ? `\n${list}` : ''}
   </div>`;
   };
 
+  const downloads = [
+    subject.pdf?.resume
+      ? `<a href="${asset(subject.pdf.resume)}" class="download">${escapeHtml(label.download_resume)}</a>`
+      : '',
+    subject.pdf?.cv
+      ? `<a href="${asset(subject.pdf.cv)}" class="download">${escapeHtml(label.download_cv)}</a>`
+      : '',
+  ]
+    .filter(Boolean)
+    .join(' | ');
+
+  const achievements = subject.achievements?.length
+    ? `
+<div class="section">
+  <h2>${escapeHtml(profile.ui.sections.achievements)}</h2>
+  <ul>
+${subject.achievements.map((item) => `    <li>${inlineHtml(typeof item === 'string' ? item : item.text)}</li>`).join('\n')}
+  </ul>
+</div>`
+    : '';
+
+  const certifications = subject.certifications?.length
+    ? `<div class="section">
+  <h2>${escapeHtml(profile.ui.sections.certifications)}</h2>
+  <ul>
+${subject.certifications
+  .map(
+    (c) =>
+      `    <li><strong>${escapeHtml(c.issuer)} (${escapeHtml(c.year)}):</strong> ${escapeHtml(c.items.join(', '))}</li>`,
+  )
+  .join('\n')}
+  </ul>
+</div>`
+    : '';
+
   const body = `<div class="site-header">
-  <img class="logo" src="${asset(source.site.logo)}" alt="${escapeHtml(source.person.name)} logo" />
-  <h1>${escapeHtml(source.person.name)}</h1>
+  <img class="logo" src="${asset(source.site.logo)}" alt="${escapeHtml(subject.name)} logo" />
+  <h1>${escapeHtml(subject.name)}</h1>
 </div>
-<img class="profile-photo" src="${asset(source.person.photo)}" alt="${escapeHtml(source.person.name)}" />
-<p><strong>${escapeHtml(profile.person.title)}</strong></p>
-<p class="small">${escapeHtml(profile.person.location)} | ${contacts}</p>
-<a href="${asset(langFile(source, lang, 'assets/pdf/resume.pdf'))}" class="download">${escapeHtml(label.download_resume)}</a> | <a href="${asset(langFile(source, lang, 'assets/pdf/cv.pdf'))}" class="download">${escapeHtml(label.download_cv)}</a>
+<img class="profile-photo" src="${asset(subject.photo)}" alt="${escapeHtml(subject.name)}" />
+<p><strong>${escapeHtml(subject.title)}</strong></p>
+<p class="small">${escapeHtml(subject.location)} | ${contacts}</p>
+${downloads}
 
 <div class="section">
   <h2>${escapeHtml(profile.ui.sections.summary)}</h2>
-  <p>${inlineHtml(profile.person.summary.site)}</p>
+  <p>${inlineHtml(subject.summary.site)}</p>
 </div>
-
+${achievements ? `${achievements}\n` : ''}
 <div class="section">
   <h2>${escapeHtml(profile.ui.sections.skills)}</h2>
   <ul>
-${profile.skills
+${subject.skills
   .map((g) => `    <li><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.items.join(', '))}</li>`)
   .join('\n')}
   </ul>
@@ -280,32 +328,19 @@ ${profile.skills
 <div class="section">
   <h2>${escapeHtml(profile.ui.sections.experience)}</h2>
 
-${profile.experience.map(job).join('\n\n')}
+${subject.experience.map(job).join('\n\n')}
 </div>
 
 <div class="section">
   <h2>${escapeHtml(profile.ui.sections.education)}</h2>
-${profile.education
-  .map((e) => `  <p>${escapeHtml(e.school)}<br />${escapeHtml(e.focus)}</p>`)
+${subject.education
+  .map((e) => `  <p>${educationLines(profile, e).map(escapeHtml).join('<br />')}</p>`)
   .join('\n')}
 </div>
-
-<div class="section">
-  <h2>${escapeHtml(profile.ui.sections.certifications)}</h2>
-  <ul>
-${profile.certifications
-  .map(
-    (c) =>
-      `    <li><strong>${escapeHtml(c.issuer)} (${escapeHtml(c.year)}):</strong> ${escapeHtml(c.items.join(', '))}</li>`,
-  )
-  .join('\n')}
-  </ul>
-</div>
-
-<div class="section">
+${certifications ? `\n${certifications}\n\n` : '\n'}<div class="section">
   <h2>${escapeHtml(profile.ui.sections.languages)}</h2>
   <ul>
-${profile.languages.map((l) => `    <li><strong>${escapeHtml(l.name)}:</strong> ${escapeHtml(l.level)}</li>`).join('\n')}
+${subject.languages.map((l) => `    <li><strong>${escapeHtml(l.name)}:</strong> ${escapeHtml(l.level)}</li>`).join('\n')}
   </ul>
 </div>`;
 
@@ -316,10 +351,18 @@ ${profile.languages.map((l) => `    <li><strong>${escapeHtml(l.name)}:</strong> 
         source,
         lang,
         dir,
-        title: `${source.person.name} - ${profile.person.title} - CV`,
-        description: profile.person.summary.resume,
+        pagePath: subject.page,
+        title: `${subject.name} - ${subject.title} - CV`,
+        description: subject.summary.resume ?? subject.summary.site,
       }),
-      nav: nav({ profile, source, lang, dir, active: 'cv' }),
+      nav: nav({
+        profile,
+        source,
+        lang,
+        dir,
+        active: subject.kind === 'founder' ? 'cv' : '',
+        pagePath: subject.page,
+      }),
       footer: footer(profile, source),
     },
     body,
@@ -329,5 +372,8 @@ ${profile.languages.map((l) => `    <li><strong>${escapeHtml(l.name)}:</strong> 
 export const sitePages = ({ profile, source, lang }) => [
   { path: `${langDir(source, lang, PAGES.home)}/index.html`.replace(/^\.\//, ''), html: renderCompany({ profile, source, lang }) },
   { path: `${langDir(source, lang, PAGES.team)}/index.html`, html: renderTeam({ profile, source, lang }) },
-  { path: `${langDir(source, lang, PAGES.cv)}/index.html`, html: renderCv({ profile, source, lang }) },
+  ...cvSubjects(profile, source, lang).map((subject) => ({
+    path: `${langDir(source, lang, subject.page)}/index.html`,
+    html: renderCv({ profile, source, lang, subject }),
+  })),
 ];

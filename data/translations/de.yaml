@@ -69,8 +69,8 @@ person:
 company:
   subtitle: Boutique B2B Technologieberatung
   tagline: >-
-    Maßgeschneiderte Softwareentwicklung, AI-Integration und fortschrittliche IT-Lösungen für
-    globale Unternehmen.
+    Maßgeschneiderte Softwareentwicklung, AI-Integration, präventive Cybersicherheit und
+    fortschrittliche IT-Lösungen für globale Unternehmen.
   team_tagline: Lernen Sie die Menschen hinter devjcat LLC kennen.
   overview:
     - >-
@@ -88,9 +88,14 @@ company:
     - >-
       Vollständig remote tätig, bieten wir dedizierte B2B-Vertrags- und Beratungsdienste für
       Unternehmenskunden im Vereinigten Königreich, Europa und weltweit an.
+    - >-
+      Wir bieten außerdem KI-gestützte Cybersicherheit und präventiven Infrastrukturschutz:
+      LLM-gestützte Schwachstellenprüfung, präventive Infrastruktur-Updates und
+      Sicherheitspatches, zusammen mit laufender Infrastrukturwartung.
   specialties:
     - Maßgeschneiderte Softwareentwicklung
     - Künstliche Intelligenz & LLM-Integrationen
+    - KI-gestützte Cybersicherheit & präventiver Infrastrukturschutz
     - Python (Django), Node.js und moderne Frontend-Frameworks
     - Technische Architektur & IT-Beratung
     - B2B Ingenieurdienstleistungen
@@ -102,6 +107,102 @@ team:
   - null
   - role: Cybersicherheit & KI-Enablement
     location: Berlin, Deutschland
+    title: >-
+      Software Engineer, AI Enablement Lead & External Partner — Cybersicherheit & KI-Enablement
+      (devjcat LLC)
+    title_long: >-
+      Software Engineer, AI Enablement Lead & External Partner — Cybersicherheit & KI-Enablement
+      (devjcat LLC)
+    summary:
+      site: >-
+        Software Engineer und AI Enablement Lead mit Sitz in Berlin, Deutschland. External Partner
+        bei devjcat LLC für Cybersicherheit & KI-Enablement. Derzeit AI Enablement Lead und
+        Software Engineer bei InStaff & Jobs GmbH. Full-Stack-Hintergrund in TypeScript, Angular,
+        NestJS, PHP, C# und AWS, einschließlich Cloud-Mikrodiensten, API-Design, KI-gestütztem
+        Engineering und präventiver Cybersicherheit mit Vulnerability Patching.
+      resume: >-
+        Software Engineer und AI Enablement Lead in Berlin, Deutschland. External Partner bei
+        devjcat LLC für Cybersicherheit & KI-Enablement, mit Full-Stack-Hintergrund in TypeScript,
+        Angular, NestJS, PHP, C# und AWS.
+      cv:
+        - >-
+          Software Engineer und AI Enablement Lead mit Sitz in Berlin, Deutschland. External
+          Partner bei devjcat LLC für Cybersicherheit & KI-Enablement. Derzeit AI Enablement Lead
+          und Software Engineer bei InStaff & Jobs GmbH.
+        - >-
+          Full-Stack-Erfahrung mit TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C# (.NET /
+          ASP.NET Core) und AWS, einschließlich cloudbasierter Dokumentensysteme,
+          Mikrodienst-Integration und klarer APIs. Arbeitet außerdem an KI-gestütztem Engineering
+          und präventiver Cybersicherheit, einschließlich Vulnerability Patching.
+    achievements:
+      - Modularisierte Kernkomponenten der Anwendung in wiederverwendbare Pakete und beschleunigte so die Entwicklung.
+      - Optimierte Build- und Packaging-Pipelines und verbesserte die Build-Geschwindigkeit deutlich.
+      - Integrierte KI-Lösungen für Dokumentationshilfe, Systemnavigation/Suche und Bildgenerierung.
+      - Entwarf und wartete die AWS-Mikrodienst-Integration und klare APIs.
+    skills:
+      - label: Programmiersprachen
+      - label: Frontend-Frameworks
+      - label: Backend & APIs
+      - label: Cloud, DevOps & Datenbanken
+      - label: KI & präventive Cybersicherheit
+    experience:
+      - role: AI Enablement Lead
+        location: Berlin, Deutschland
+      - role: Software Engineer
+        location: Berlin, Deutschland
+      - role: Software Engineer
+        location: Odesa
+        bullets:
+          - lead: Einzelhandels-Dokumentensystem
+            text: Entwickelte ein cloudbasiertes Einzelhandelssystem für Dokumentenverwaltung und Buchführung.
+          - lead: Vom Frontend zu Mikrodiensten
+            text: Begann als Frontend-Entwickler und betreute anschließend Mikrodienste für die Frontend-Integration mit AWS.
+          - lead: Wartung
+            text: Verantwortlich für Software-Updates, Abhängigkeiten und Pakete.
+      - role: Full Stack Developer
+        location: Berlin
+        bullets:
+          - lead: System zur Kreditwürdigkeitsprüfung
+            text: >-
+              Leitete die Entwicklung eines internen Systems zur Prüfung der Kreditwürdigkeit und
+              zur Empfehlung von Kreditprodukten.
+          - lead: Architektur
+            text: Optimierte bestehende Lösungen und wirkte an Architekturentscheidungen mit.
+      - role: Full Stack Developer
+        location: Odesa
+        bullets:
+          - lead: Medizinische Logistik
+            text: >-
+              Wirkte an der Entwicklung eines internen Systems zur Organisation von Meetings und
+              Konferenzen im Bereich der medizinischen Logistik mit.
+      - role: Full Stack Developer
+        location: Kyjiw
+        bullets:
+          - lead: Prozessautomatisierung
+            text: Leitender Entwickler für die Automatisierung von Geschäftsprozessen in einem Immobilienunternehmen.
+          - lead: CRM-Synchronisierung
+            text: >-
+              Baute eine bidirektionale Datensynchronisierung für Kundendaten mit CRM- und
+              Sales-Funnel-Automatisierungstools.
+      - role: Full Stack Developer
+        location: Sankt Petersburg
+        bullets:
+          - lead: Startup-Umsetzung
+            text: >-
+              Arbeitete in einem Startup an Unternehmenswebsites, Online-Shops und
+              Sales-Funnel-Automatisierung.
+          - lead: Drittanbieter-Integrationen
+            text: Integrierte Dienste von Drittanbietern (Marktplätze, Mailing, Analytics).
+    education:
+      - school: Kyjiwer Berufskolleg, Kyjiw
+        focus: Associate Degree in Computertechnik
+    languages:
+      - name: Ukrainisch
+        level: Muttersprache
+      - name: Russisch
+        level: Muttersprache
+      - name: Englisch
+        level: Professionell / Mittelstufe
 skills:
   - label: Programmiersprachen
   - label: KI & Agentische Frameworks
@@ -303,6 +404,7 @@ ui:
     education: Bildung
     certifications: Zertifikate
     languages: Sprachen
+    achievements: Wichtige Erfolge
     interests: Interessen
     current_work: Aktuelle Arbeit
     tech_stack: Technologiestack

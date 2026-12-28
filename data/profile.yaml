@@ -108,7 +108,8 @@ company:
   name: devjcat LLC
   subtitle: Boutique B2B Technology Consultancy
   tagline: >-
-    Custom software engineering, AI integration, and advanced IT solutions for global businesses.
+    Custom software engineering, AI integration, preventive cybersecurity, and advanced IT solutions
+    for global businesses.
   team_tagline: Meet the people behind devjcat LLC.
   overview:
     - >-
@@ -125,9 +126,14 @@ company:
     - >-
       Operating entirely remotely, we provide dedicated B2B contracting and consulting services to
       enterprise clients across the United Kingdom, Europe, and worldwide.
+    - >-
+      We also provide AI-assisted cybersecurity and preventive infrastructure protection:
+      LLM-assisted vulnerability auditing, preventive infrastructure updates, and security
+      patching, together with ongoing infrastructure maintenance.
   specialties:
     - Custom Software Development
     - Artificial Intelligence & LLM Integrations
+    - AI-Assisted Cybersecurity & Preventive Infrastructure Protection
     - Python (Django), Node.js, and modern frontend frameworks
     - Technical Architecture & IT Consulting
     - B2B Engineering Contracting
@@ -145,17 +151,28 @@ company:
 # `from: person` reuses the founder profile (name, title, location, photo, CV).
 # External partners must set `engagement` (e.g. External Partner) so they are
 # never presented as employees or staff. Names, photos, URLs, ids, and
-# engagement labels are skipped by the translation pipeline.
+# engagement labels are skipped by the translation pipeline. English and
+# international locales use the English name; a locale overlay may supply a
+# natural transliteration (for example Russian).
 team:
   - id: vitalii-gerasimov
     from: person
     page: cv
   - id: mykola-ponych
-    name: Mykola Ponych
+    name: Nick Ponych
     role: Cybersecurity & AI Enablement
     engagement: External Partner
     location: Berlin, Germany
     photo: assets/images/mp.jpg
+    page: cv/ponich
+    slug: ponich
+    title: >-
+      Software Engineer, AI Enablement Lead & External Partner — Cybersecurity & AI Enablement
+      (devjcat LLC)
+    title_long: >-
+      Software Engineer, AI Enablement Lead & External Partner — Cybersecurity & AI Enablement
+      (devjcat LLC)
+    email: n.ponich@gmail.com
     links:
       - id: linkedin
         name: LinkedIn
@@ -165,10 +182,142 @@ team:
         name: GitHub
         label: github.com/ponich
         url: https://github.com/ponich
-      - id: cv
-        name: CV
+      - id: website
+        name: Website
         label: cv.ponich.com
         url: https://cv.ponich.com
+    summary:
+      site: >-
+        Software Engineer and AI Enablement Lead based in Berlin, Germany. External Partner at
+        devjcat LLC for Cybersecurity & AI Enablement. Currently AI Enablement Lead and Software
+        Engineer at InStaff & Jobs GmbH. Full-stack background in TypeScript, Angular, NestJS, PHP,
+        C#, and AWS, including cloud microservices, API design, AI-assisted engineering, and
+        preventive cybersecurity with vulnerability patching.
+      resume: >-
+        Software Engineer and AI Enablement Lead in Berlin, Germany. External Partner at devjcat LLC
+        for Cybersecurity & AI Enablement, with a full-stack background across TypeScript, Angular,
+        NestJS, PHP, C#, and AWS.
+      cv:
+        - >-
+          Software Engineer and AI Enablement Lead based in Berlin, Germany. External Partner at
+          devjcat LLC for Cybersecurity & AI Enablement. Currently AI Enablement Lead and Software
+          Engineer at InStaff & Jobs GmbH.
+        - >-
+          Full-stack experience across TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C#
+          (.NET / ASP.NET Core), and AWS, including cloud-based document systems, microservices
+          integration, and clean APIs. Also works on AI-assisted engineering and preventive
+          cybersecurity, including vulnerability patching.
+    achievements:
+      - Modularized core application components into reusable packages, accelerating development.
+      - Optimized build and packaging pipelines, significantly improving build speed.
+      - Integrated AI solutions for documentation assistance, system navigation/search, and image generation.
+      - Designed and maintained AWS microservices integration and clean APIs.
+    skills:
+      - id: languages
+        label: Languages
+        items: [TypeScript, JavaScript, Python, PHP, C#]
+      - id: frontend
+        label: Frontend Frameworks
+        items: [Angular, Vue.js]
+      - id: backend
+        label: Backend & APIs
+        items: [NestJS, Laravel, Symfony, .NET, ASP.NET Core, OpenAPI]
+      - id: infra
+        label: Cloud, DevOps & Databases
+        items: [AWS, Google Cloud, Linux, Docker, Kubernetes, CI/CD pipelines, Git]
+      - id: security
+        label: AI & Preventive Cybersecurity
+        items:
+          - AI-assisted engineering
+          - preventive cybersecurity
+          - vulnerability patching
+    experience:
+      - company: InStaff & Jobs GmbH
+        role: AI Enablement Lead
+        location: Berlin, Germany
+        start: 2026-01
+        end: present
+      - company: InStaff & Jobs GmbH
+        role: Software Engineer
+        location: Berlin, Germany
+        start: 2024-11
+        end: present
+      - company: LTD Nayax
+        role: Software Engineer
+        location: Odesa
+        start: 2021-02
+        end: "2024"
+        bullets:
+          - lead: Retail Document System
+            text: Developed a cloud-based retail system for document management and record-keeping.
+          - lead: Frontend to Microservices
+            text: Started as frontend developer, then managed microservices for frontend integration with AWS.
+          - lead: Maintenance
+            text: Responsible for software updates, dependencies, and packages.
+        tech: [TypeScript, Angular, NestJS, PHP, C#, AWS]
+      - company: Khaet Digital GmbH
+        role: Full Stack Developer
+        location: Berlin
+        start: 2020-05
+        end: 2021-02
+        bullets:
+          - lead: Credit Assessment System
+            text: >-
+              Led development of an internal system for creditworthiness assessment and credit
+              product recommendations.
+          - lead: Architecture
+            text: Optimized existing solutions and participated in architectural decisions.
+        tech: [PHP, JavaScript, C#, AWS]
+      - company: LTD GeekGroup
+        role: Full Stack Developer
+        location: Odesa
+        start: 2018-03
+        end: 2020-05
+        bullets:
+          - lead: Medical Logistics
+            text: >-
+              Participated in developing an internal system for organizing meetings and conferences
+              in the medical logistics sector.
+        tech: [C#, ASP.NET Core, .NET Framework, PHP, Angular, Sencha Ext JS]
+      - company: LTD CRMOZ
+        role: Full Stack Developer
+        location: Kyiv
+        start: 2016-03
+        end: 2018-03
+        bullets:
+          - lead: Process Automation
+            text: Lead developer for business process automation in a real estate company.
+          - lead: CRM Synchronization
+            text: >-
+              Built bidirectional data synchronization for client data with CRM and sales funnel
+              automation tools.
+        tech: [PHP (Laravel, Symfony), JavaScript (Vue), MySQL, PostgreSQL]
+      - company: Ltd Yugo-Web
+        role: Full Stack Developer
+        location: Saint Petersburg
+        start: 2014-08
+        end: 2016-03
+        bullets:
+          - lead: Startup Delivery
+            text: >-
+              Worked in a startup building business websites, online stores, and sales funnel
+              automation.
+          - lead: Third-party Integrations
+            text: Integrated third-party services (marketplaces, mailing, analytics).
+        tech:
+          [PHP (CodeIgniter, Laravel, WordPress), JavaScript (Node.js, jQuery), MySQL, PostgreSQL, SQLite, Bootstrap]
+    education:
+      - school: Kyiv Vocational College, Kyiv
+        focus: Associate Degree in Computer Technology
+        start: 2006-09
+        end: 2009-06
+    languages:
+      - name: Ukrainian
+        level: Native
+      - name: Russian
+        level: Native
+      - name: English
+        level: Professional / Intermediate
 
 # Rendered on cv/index.html ("Technical Skills") — keep group ids stable, they
 # are what the translation cache keys off.
@@ -490,6 +639,7 @@ ui:
     education: Education
     certifications: Certifications
     languages: Languages
+    achievements: Key Achievements
     interests: Interests
     current_work: Current Work
     tech_stack: Tech Stack
