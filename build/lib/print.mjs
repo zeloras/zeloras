@@ -118,6 +118,20 @@ ${subject.achievements
     </ul>`
       : '';
 
+  const services = subject.services?.groups?.length
+    ? `${subject.services.groups
+        .map(
+          (group) => `    <p><strong>${escapeHtml(group.label)}</strong></p>
+    <ul>
+${group.items.map((item) => `      <li>${inlineHtml(item)}</li>`).join('\n')}
+    </ul>`,
+        )
+        .join('\n')}
+${subject.services.engagement ? `    <p>${inlineHtml(subject.services.engagement)}</p>\n` : ''}${
+          subject.services.authorization ? `    <p>${inlineHtml(subject.services.authorization)}</p>` : ''
+        }`
+    : '';
+
   const skills = `    <ul>
 ${subject.skills
   .map((g) => `      <li><strong>${escapeHtml(g.label)}:</strong> ${escapeHtml(g.items.join(', '))}</li>`)
@@ -162,7 +176,9 @@ ${subject.certifications
 <body>
 ${header(subject)}
 ${section(s.summary, summary)}
-${achievements ? `${section(s.achievements ?? 'Key Achievements', achievements)}\n` : ''}${section(detailed ? l.core_skills : l.skills, skills)}
+${achievements ? `${section(s.achievements ?? 'Key Achievements', achievements)}\n` : ''}${
+    services ? `${section(s.services ?? 'Services', services)}\n` : ''
+  }${section(detailed ? l.core_skills : l.skills, skills)}
 ${section(detailed ? l.professional_experience : l.work_experience, experience)}
 ${certifications ? `${section(s.certifications, certifications)}\n` : ''}${section(s.education, education)}
 ${section(s.languages, languages)}

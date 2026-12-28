@@ -127,16 +127,49 @@ company:
       Operating entirely remotely, we provide dedicated B2B contracting and consulting services to
       enterprise clients across the United Kingdom, Europe, and worldwide.
     - >-
-      We also provide AI-assisted cybersecurity and preventive infrastructure protection:
-      LLM-assisted vulnerability auditing, preventive infrastructure updates, and security
-      patching, together with ongoing infrastructure maintenance.
+      We also provide cybersecurity and AI services with External Partner Nick Ponych:
+      foundation and visibility, security review and testing, AI security, and AI automation.
+      All testing is performed only with the client's written authorization and agreed scope.
   specialties:
     - Custom Software Development
     - Artificial Intelligence & LLM Integrations
-    - AI-Assisted Cybersecurity & Preventive Infrastructure Protection
+    - Foundation & Visibility
+    - Security
+    - AI Security
+    - AI Automation
     - Python (Django), Node.js, and modern frontend frameworks
     - Technical Architecture & IT Consulting
     - B2B Engineering Contracting
+  services:
+    groups:
+      - id: foundation
+        label: Foundation & Visibility
+        items:
+          - Log collection, monitoring & alerting setup (Grafana/Loki, Wazuh, Elastic)
+      - id: security
+        label: Security
+        items:
+          - Penetration testing (web apps & infrastructure)
+          - Continuous dependency monitoring at any depth (npm, pip, Composer) incl. dependency graph analysis
+          - Container, CI/CD and secrets security review
+          - Security code review
+      - id: ai-security
+        label: AI Security
+        items:
+          - >-
+            AI agent & LLM security audits: permissions, prompt injection, MCP servers & plugins,
+            agent config files
+          - LLM red-teaming
+      - id: ai-automation
+        label: AI Automation
+        items:
+          - Secure AI agents for Jira / Linear / Trello workflows
+          - Private on-prem LLM deployments
+    engagement: >-
+      Engagement model: paid audit -> hardening/preparation project -> monitoring & support
+      subscription.
+    authorization: >-
+      All testing is performed only with the client's written authorization and agreed scope.
   details:
     founder: Vitalii Gerasimov
     website: https://devjcat.com
@@ -160,6 +193,8 @@ team:
     page: cv
   - id: mykola-ponych
     name: Nick Ponych
+    localized_names:
+      ru: Ник Понич
     role: Cybersecurity & AI Enablement
     engagement: External Partner
     location: Berlin, Germany
@@ -640,6 +675,7 @@ ui:
     certifications: Certifications
     languages: Languages
     achievements: Key Achievements
+    services: Services
     interests: Interests
     current_work: Current Work
     tech_stack: Tech Stack

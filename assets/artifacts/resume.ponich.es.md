@@ -1,16 +1,38 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # NICK PONYCH
-**Ingeniero de Software, Líder de Habilitación de IA y Socio Externo — Ciberseguridad y Habilitación de IA (devjcat LLC)**  
+**Ingeniero de Software, Líder de Habilitación de IA y External Partner — Ciberseguridad y Habilitación de IA (devjcat LLC)**  
 Berlín, Alemania  
 n.ponich@gmail.com | [LinkedIn](https://www.linkedin.com/in/ponich/) | [GitHub](https://github.com/ponich) | [Website](https://cv.ponich.com)
 
 ## RESUMEN PROFESIONAL
-Ingeniero de Software y Líder de Habilitación de IA en Berlín, Alemania. Socio Externo en devjcat LLC para Ciberseguridad y Habilitación de IA, con experiencia de full-stack en TypeScript, Angular, NestJS, PHP, C# y AWS.
+Ingeniero de Software y Líder de Habilitación de IA en Berlín, Alemania. External Partner en devjcat LLC para Ciberseguridad y Habilitación de IA, con experiencia de full-stack en TypeScript, Angular, NestJS, PHP, C# y AWS.
 
 - Modularizó componentes centrales de la aplicación en paquetes reutilizables, acelerando el desarrollo.
 - Optimizó las tuberías de construcción y empaquetado, mejorando significativamente la velocidad de construcción.
 - Integró soluciones de IA para asistencia en documentación, navegación/búsqueda de sistemas y generación de imágenes.
 - Diseñó y mantuvo la integración de microservicios de AWS y APIs limpias.
+
+## SERVICIOS
+**Base y visibilidad**
+- Configuración de recopilación de logs, monitorización y alertas (Grafana/Loki, Wazuh, Elastic)
+
+**Seguridad**
+- Pruebas de penetración (aplicaciones web e infraestructura)
+- Monitorización continua de dependencias a cualquier profundidad (npm, pip, Composer), incluido el análisis del grafo de dependencias
+- Revisión de seguridad de contenedores, CI/CD y secretos
+- Revisión de código de seguridad
+
+**Seguridad de IA**
+- Auditorías de seguridad de agentes de IA y LLM: permisos, prompt injection, servidores MCP y plugins, archivos de configuración de agentes
+- Red-teaming de LLM
+
+**Automatización de IA**
+- Agentes de IA seguros para flujos de Jira / Linear / Trello
+- Despliegues privados de LLM on-prem
+
+Modelo de colaboración: auditoría de pago -> proyecto de hardening/preparación -> suscripción de monitorización y soporte.
+
+Todas las pruebas se realizan solo con la autorización escrita del cliente y el alcance acordado.
 
 ## HABILIDADES
 - **Idiomas:** TypeScript, JavaScript, Python, PHP, C#

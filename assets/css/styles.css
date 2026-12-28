@@ -256,6 +256,14 @@ div.team-card .team-name {
   margin-bottom: 20px;
 }
 
+.service-group {
+  margin-top: 12px;
+}
+
+.service-group .job-title {
+  margin-bottom: 4px;
+}
+
 .subsection {
   margin-bottom: 10px;
 }

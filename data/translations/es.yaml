@@ -85,17 +85,47 @@ company:
       Operando completamente de forma remota, ofrecemos servicios de contratación y consultoría B2B
       dedicados a clientes empresariales en el Reino Unido, Europa y en todo el mundo.
     - >-
-      También proporcionamos ciberseguridad asistida por AI y protección preventiva de
-      infraestructura: auditoría de vulnerabilidades asistida por LLM, actualizaciones preventivas
-      de infraestructura y parches de seguridad, junto con mantenimiento continuo de
-      infraestructura.
+      También ofrecemos servicios de ciberseguridad e IA con el External Partner Nick Ponych:
+      base y visibilidad, revisión y pruebas de seguridad, seguridad de IA y automatización de IA.
+      Todas las pruebas se realizan solo con la autorización escrita del cliente y el alcance
+      acordado.
   specialties:
     - Desarrollo de Software Personalizado
     - Inteligencia Artificial e Integraciones de LLM
-    - Ciberseguridad Asistida por IA y Protección de Infraestructura Preventiva
+    - Base y visibilidad
+    - Seguridad
+    - Seguridad de IA
+    - Automatización de IA
     - Python (Django), Node.js y frameworks frontend modernos
     - Arquitectura Técnica y Consultoría de TI
     - Contratación de Ingeniería B2B
+  services:
+    groups:
+      - label: Base y visibilidad
+        items:
+          - Configuración de recopilación de logs, monitorización y alertas (Grafana/Loki, Wazuh, Elastic)
+      - label: Seguridad
+        items:
+          - Pruebas de penetración (aplicaciones web e infraestructura)
+          - Monitorización continua de dependencias a cualquier profundidad (npm, pip, Composer), incluido el análisis del grafo de dependencias
+          - Revisión de seguridad de contenedores, CI/CD y secretos
+          - Revisión de código de seguridad
+      - label: Seguridad de IA
+        items:
+          - >-
+            Auditorías de seguridad de agentes de IA y LLM: permisos, prompt injection, servidores
+            MCP y plugins, archivos de configuración de agentes
+          - Red-teaming de LLM
+      - label: Automatización de IA
+        items:
+          - Agentes de IA seguros para flujos de Jira / Linear / Trello
+          - Despliegues privados de LLM on-prem
+    engagement: >-
+      Modelo de colaboración: auditoría de pago -> proyecto de hardening/preparación -> suscripción
+      de monitorización y soporte.
+    authorization: >-
+      Todas las pruebas se realizan solo con la autorización escrita del cliente y el alcance
+      acordado.
   details:
     industry: Servicios de TI y Consultoría de TI
     size: 0–10 empleados
@@ -105,10 +135,10 @@ team:
   - role: Ciberseguridad y Habilitación de IA
     location: Berlín, Alemania
     title: >-
-      Ingeniero de Software, Líder de Habilitación de IA y Socio Externo — Ciberseguridad y
+      Ingeniero de Software, Líder de Habilitación de IA y External Partner — Ciberseguridad y
       Habilitación de IA (devjcat LLC)
     title_long: >-
-      Ingeniero de Software, Líder de Habilitación de IA y Socio Externo — Ciberseguridad y
+      Ingeniero de Software, Líder de Habilitación de IA y External Partner — Ciberseguridad y
       Habilitación de IA (devjcat LLC)
     summary:
       site: >-
@@ -119,7 +149,7 @@ team:
         de API, ingeniería asistida por IA y ciberseguridad preventiva con parches de
         vulnerabilidad.
       resume: >-
-        Ingeniero de Software y Líder de Habilitación de IA en Berlín, Alemania. Socio Externo en
+        Ingeniero de Software y Líder de Habilitación de IA en Berlín, Alemania. External Partner en
         devjcat LLC para Ciberseguridad y Habilitación de IA, con experiencia de full-stack en
         TypeScript, Angular, NestJS, PHP, C# y AWS.
       cv:
@@ -418,6 +448,7 @@ ui:
     certifications: Certificaciones
     languages: Idiomas
     achievements: Logros Clave
+    services: Servicios
     interests: Intereses
     current_work: Trabajo Actual
     tech_stack: Tecnologías

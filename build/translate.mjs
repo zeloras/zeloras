@@ -184,6 +184,8 @@ const SKIP = [
   'team.*.page',
   'team.*.slug',
   'team.*.name',
+  'team.*.localized_names',
+  'company.services.groups.*.id',
   'team.*.email',
   'team.*.engagement',
   'team.*.photo',
@@ -260,6 +262,23 @@ function nest(flat, source) {
     });
   }
   return root;
+}
+
+const LEGAL_LABELS = ['External Partner', 'Independent Contractor'];
+const LEGAL_LABEL_TRANSLATIONS = [
+  /Externer Partner/gi,
+  /Внешн(?:ий|его|ему|им|ем) партн[её]р(?:а|у|ом|е)?/gi,
+  /Socio [Ee]xterno/g,
+  /Independent Contractor/gi,
+];
+
+function keepLegalLabels(english, translated) {
+  let out = translated;
+  for (const label of LEGAL_LABELS) {
+    if (!english.includes(label) || out.includes(label)) continue;
+    for (const pattern of LEGAL_LABEL_TRANSLATIONS) out = out.replace(pattern, label);
+  }
+  return out;
 }
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -367,8 +386,9 @@ async function translateLanguage(source, lang) {
       throw new Error(`${lang}: model returned invalid JSON: ${raw.slice(0, 200)}`);
     }
     for (const key of Object.keys(chunk)) {
-      if (typeof parsed[key] === 'string' && parsed[key].trim()) translated[key] = parsed[key];
-      else console.warn(`    ! missing translation for ${key} — keeping English`);
+      if (typeof parsed[key] === 'string' && parsed[key].trim()) {
+        translated[key] = keepLegalLabels(chunk[key], parsed[key]);
+      } else console.warn(`    ! missing translation for ${key} — keeping English`);
     }
   }
 

@@ -89,16 +89,47 @@ company:
       Wir arbeiten vollständig remote und bieten dedizierte B2B-Vertrags- und Beratungsdienste für
       Unternehmenskunden im Vereinigten Königreich, Europa und weltweit an.
     - >-
-      Wir bieten auch AI-unterstützte Cybersicherheit und präventiven Infrastrukturschutz:
-      LLM-unterstützte Schwachstellenprüfung, präventive Infrastrukturupdates und
-      Sicherheitspatching sowie laufende Infrastrukturwartung.
+      Wir bieten außerdem Cybersicherheits- und KI-Leistungen mit External Partner Nick Ponych:
+      Grundlage und Sichtbarkeit, Sicherheitsprüfung und -tests, KI-Sicherheit und
+      KI-Automatisierung. Alle Tests erfolgen nur mit der schriftlichen Genehmigung des Kunden und
+      im vereinbarten Umfang.
   specialties:
     - Maßgeschneiderte Softwareentwicklung
     - Künstliche Intelligenz & LLM-Integrationen
-    - KI-unterstützte Cybersicherheit & präventiver Infrastrukturschutz
+    - Grundlage & Sichtbarkeit
+    - Sicherheit
+    - KI-Sicherheit
+    - KI-Automatisierung
     - Python (Django), Node.js und moderne Frontend-Frameworks
     - Technische Architektur & IT-Beratung
     - B2B Ingenieurvertragswesen
+  services:
+    groups:
+      - label: Grundlage & Sichtbarkeit
+        items:
+          - Einrichtung von Protokollerfassung, Monitoring und Alerting (Grafana/Loki, Wazuh, Elastic)
+      - label: Sicherheit
+        items:
+          - Penetrationstests (Webanwendungen und Infrastruktur)
+          - Kontinuierliches Dependency-Monitoring in beliebiger Tiefe (npm, pip, Composer) inkl. Analyse des Abhängigkeitsgraphen
+          - Sicherheitsprüfung von Containern, CI/CD und Secrets
+          - Sicherheits-Code-Review
+      - label: KI-Sicherheit
+        items:
+          - >-
+            Sicherheitsaudits für KI-Agenten und LLMs: Berechtigungen, Prompt Injection, MCP-Server
+            und Plugins, Agenten-Konfigurationsdateien
+          - LLM-Red-Teaming
+      - label: KI-Automatisierung
+        items:
+          - Sichere KI-Agenten für Jira- / Linear- / Trello-Workflows
+          - Private On-Prem-LLM-Bereitstellungen
+    engagement: >-
+      Engagement-Modell: bezahltes Audit -> Hardening-/Vorbereitungsprojekt -> Monitoring- und
+      Support-Abonnement.
+    authorization: >-
+      Alle Tests erfolgen nur mit der schriftlichen Genehmigung des Kunden und im vereinbarten
+      Umfang.
   details:
     industry: IT-Dienstleistungen und IT-Beratung
     size: 0–10 Mitarbeiter
@@ -108,20 +139,20 @@ team:
   - role: Cybersicherheit & KI-Enablement
     location: Berlin, Deutschland
     title: >-
-      Software Engineer, KI-Enablement-Leiter & Externer Partner — Cybersicherheit & KI-Enablement
+      Software Engineer, KI-Enablement-Leiter & External Partner — Cybersicherheit & KI-Enablement
       (devjcat LLC)
     title_long: >-
-      Software Engineer, KI-Enablement-Leiter & Externer Partner — Cybersicherheit & KI-Enablement
+      Software Engineer, KI-Enablement-Leiter & External Partner — Cybersicherheit & KI-Enablement
       (devjcat LLC)
     summary:
       site: >-
-        Software Engineer und KI-Enablement-Leiter mit Sitz in Berlin, Deutschland. Externer Partner
+        Software Engineer und KI-Enablement-Leiter mit Sitz in Berlin, Deutschland. External Partner
         bei devjcat LLC für Cybersicherheit & KI-Enablement. Derzeit KI-Enablement-Leiter und
         Software Engineer bei InStaff & Jobs GmbH. Full-Stack-Hintergrund in TypeScript, Angular,
         NestJS, PHP, C# und AWS, einschließlich cloudbasierter Mikrodienste, API-Design,
         KI-unterstütztes Engineering und präventive Cybersicherheit mit Schwachstellenpatching.
       resume: >-
-        Software Engineer und KI-Enablement-Leiter in Berlin, Deutschland. Externer Partner bei
+        Software Engineer und KI-Enablement-Leiter in Berlin, Deutschland. External Partner bei
         devjcat LLC für Cybersicherheit & KI-Enablement, mit einem Full-Stack-Hintergrund in
         TypeScript, Angular, NestJS, PHP, C#, und AWS.
       cv:
@@ -409,6 +440,7 @@ ui:
     certifications: Zertifikate
     languages: Sprachen
     achievements: Wichtige Erfolge
+    services: Leistungen
     interests: Interessen
     current_work: Aktuelle Arbeit
     tech_stack: Technologiestack

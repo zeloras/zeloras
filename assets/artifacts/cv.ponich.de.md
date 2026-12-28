@@ -1,6 +1,6 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # NICK PONYCH
-**Software Engineer, KI-Enablement-Leiter & Externer Partner — Cybersicherheit & KI-Enablement (devjcat LLC)**  
+**Software Engineer, KI-Enablement-Leiter & External Partner — Cybersicherheit & KI-Enablement (devjcat LLC)**  
 Berlin, Deutschland  
 n.ponich@gmail.com | [LinkedIn](https://www.linkedin.com/in/ponich/) | [GitHub](https://github.com/ponich) | [Website](https://cv.ponich.com)
 
@@ -14,6 +14,28 @@ Full-Stack-Erfahrung in TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C# 
 - Optimierte Build- und Verpackungspipelines, was die Build-Geschwindigkeit erheblich verbesserte.
 - Integrierte KI-Lösungen für Dokumentationshilfe, Systemnavigation/-suche und Bilderzeugung.
 - Entwarf und pflegte die Integration von AWS-Mikrodiensten und saubere APIs.
+
+## LEISTUNGEN
+**Grundlage & Sichtbarkeit**
+- Einrichtung von Protokollerfassung, Monitoring und Alerting (Grafana/Loki, Wazuh, Elastic)
+
+**Sicherheit**
+- Penetrationstests (Webanwendungen und Infrastruktur)
+- Kontinuierliches Dependency-Monitoring in beliebiger Tiefe (npm, pip, Composer) inkl. Analyse des Abhängigkeitsgraphen
+- Sicherheitsprüfung von Containern, CI/CD und Secrets
+- Sicherheits-Code-Review
+
+**KI-Sicherheit**
+- Sicherheitsaudits für KI-Agenten und LLMs: Berechtigungen, Prompt Injection, MCP-Server und Plugins, Agenten-Konfigurationsdateien
+- LLM-Red-Teaming
+
+**KI-Automatisierung**
+- Sichere KI-Agenten für Jira- / Linear- / Trello-Workflows
+- Private On-Prem-LLM-Bereitstellungen
+
+Engagement-Modell: bezahltes Audit -> Hardening-/Vorbereitungsprojekt -> Monitoring- und Support-Abonnement.
+
+Alle Tests erfolgen nur mit der schriftlichen Genehmigung des Kunden und im vereinbarten Umfang.
 
 ## KERNTECHNISCHE FÄHIGKEITEN
 - **Sprachen:** TypeScript, JavaScript, Python, PHP, C#
