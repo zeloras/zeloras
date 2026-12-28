@@ -1,22 +1,22 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # NICK PONYCH
-**Software Engineer, AI Enablement Lead & External Partner — Cybersicherheit & KI-Enablement (devjcat LLC)**  
+**Software Engineer, KI-Enablement-Leiter & Externer Partner — Cybersicherheit & KI-Enablement (devjcat LLC)**  
 Berlin, Deutschland  
 n.ponich@gmail.com | [LinkedIn](https://www.linkedin.com/in/ponich/) | [GitHub](https://github.com/ponich) | [Website](https://cv.ponich.com)
 
 ## BERUFLICHE ZUSAMMENFASSUNG
-Software Engineer und AI Enablement Lead mit Sitz in Berlin, Deutschland. External Partner bei devjcat LLC für Cybersicherheit & KI-Enablement. Derzeit AI Enablement Lead und Software Engineer bei InStaff & Jobs GmbH.
+Software Engineer und KI-Enablement-Leiter mit Sitz in Berlin, Deutschland. Externer Partner bei devjcat LLC für Cybersicherheit & KI-Enablement. Derzeit KI-Enablement-Leiter und Software Engineer bei InStaff & Jobs GmbH.
 
-Full-Stack-Erfahrung mit TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C# (.NET / ASP.NET Core) und AWS, einschließlich cloudbasierter Dokumentensysteme, Mikrodienst-Integration und klarer APIs. Arbeitet außerdem an KI-gestütztem Engineering und präventiver Cybersicherheit, einschließlich Vulnerability Patching.
+Full-Stack-Erfahrung in TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C# (.NET / ASP.NET Core) und AWS, einschließlich cloudbasierter Dokumentensysteme, Mikrodienste-Integration und sauberer APIs. Arbeitet auch an KI-unterstütztem Engineering und präventiver Cybersicherheit, einschließlich Schwachstellenpatching.
 
 ## WICHTIGE ERFOLGE
-- Modularisierte Kernkomponenten der Anwendung in wiederverwendbare Pakete und beschleunigte so die Entwicklung.
-- Optimierte Build- und Packaging-Pipelines und verbesserte die Build-Geschwindigkeit deutlich.
-- Integrierte KI-Lösungen für Dokumentationshilfe, Systemnavigation/Suche und Bildgenerierung.
-- Entwarf und wartete die AWS-Mikrodienst-Integration und klare APIs.
+- Modularisierte Kernanwendungskomponenten in wiederverwendbare Pakete, was die Entwicklung beschleunigte.
+- Optimierte Build- und Verpackungspipelines, was die Build-Geschwindigkeit erheblich verbesserte.
+- Integrierte KI-Lösungen für Dokumentationshilfe, Systemnavigation/-suche und Bilderzeugung.
+- Entwarf und pflegte die Integration von AWS-Mikrodiensten und saubere APIs.
 
 ## KERNTECHNISCHE FÄHIGKEITEN
-- **Programmiersprachen:** TypeScript, JavaScript, Python, PHP, C#
+- **Sprachen:** TypeScript, JavaScript, Python, PHP, C#
 - **Frontend-Frameworks:** Angular, Vue.js
 - **Backend & APIs:** NestJS, Laravel, Symfony, .NET, ASP.NET Core, OpenAPI
 - **Cloud, DevOps & Datenbanken:** AWS, Google Cloud, Linux, Docker, Kubernetes, CI/CD pipelines, Git
@@ -26,7 +26,7 @@ Full-Stack-Erfahrung mit TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C#
 
 ## BERUFSERFAHRUNG
 
-**AI Enablement Lead**  
+**KI-Enablement-Leiter**  
 *InStaff & Jobs GmbH, Berlin, Deutschland* | Januar 2026 – Aktuell  
 
 **Software Engineer**  
@@ -34,39 +34,39 @@ Full-Stack-Erfahrung mit TypeScript, Angular, NestJS, PHP (Laravel, Symfony), C#
 
 **Software Engineer**  
 *LTD Nayax, Odesa* | Februar 2021 – 2024  
-* **Einzelhandels-Dokumentensystem:** Entwickelte ein cloudbasiertes Einzelhandelssystem für Dokumentenverwaltung und Buchführung.
-* **Vom Frontend zu Mikrodiensten:** Begann als Frontend-Entwickler und betreute anschließend Mikrodienste für die Frontend-Integration mit AWS.
+* **Retail Document System:** Entwickelte ein cloud-basiertes Einzelhandelssystem für Dokumentenmanagement und Aufzeichnung.
+* **Frontend zu Microservices:** Begann als Frontend-Entwickler und verwaltete dann Microservices für die Frontend-Integration mit AWS.
 * **Wartung:** Verantwortlich für Software-Updates, Abhängigkeiten und Pakete.
 * **Technologiestack:** TypeScript, Angular, NestJS, PHP, C#, AWS.
 
 **Full Stack Developer**  
 *Khaet Digital GmbH, Berlin* | Mai 2020 – Februar 2021  
-* **System zur Kreditwürdigkeitsprüfung:** Leitete die Entwicklung eines internen Systems zur Prüfung der Kreditwürdigkeit und zur Empfehlung von Kreditprodukten.
-* **Architektur:** Optimierte bestehende Lösungen und wirkte an Architekturentscheidungen mit.
+* **Credit Assessment System:** Leitete die Entwicklung eines internen Systems zur Bewertung der Kreditwürdigkeit und Empfehlungen für Kreditprodukte.
+* **Architektur:** Optimierte bestehende Lösungen und nahm an architektonischen Entscheidungen teil.
 * **Technologiestack:** PHP, JavaScript, C#, AWS.
 
 **Full Stack Developer**  
 *LTD GeekGroup, Odesa* | März 2018 – Mai 2020  
-* **Medizinische Logistik:** Wirkte an der Entwicklung eines internen Systems zur Organisation von Meetings und Konferenzen im Bereich der medizinischen Logistik mit.
+* **Medizinische Logistik:** Beteiligte sich an der Entwicklung eines internen Systems zur Organisation von Meetings und Konferenzen im Bereich der medizinischen Logistik.
 * **Technologiestack:** C#, ASP.NET Core, .NET Framework, PHP, Angular, Sencha Ext JS.
 
 **Full Stack Developer**  
-*LTD CRMOZ, Kyjiw* | März 2016 – März 2018  
+*LTD CRMOZ, Kyiv* | März 2016 – März 2018  
 * **Prozessautomatisierung:** Leitender Entwickler für die Automatisierung von Geschäftsprozessen in einem Immobilienunternehmen.
-* **CRM-Synchronisierung:** Baute eine bidirektionale Datensynchronisierung für Kundendaten mit CRM- und Sales-Funnel-Automatisierungstools.
+* **CRM-Synchronisation:** Bidirektionale Datensynchronisation für Kundendaten mit CRM- und Verkaufsfunnel-Automatisierungstools erstellt.
 * **Technologiestack:** PHP (Laravel, Symfony), JavaScript (Vue), MySQL, PostgreSQL.
 
-**Full Stack Developer**  
+**Full Stack Entwickler**  
 *Ltd Yugo-Web, Sankt Petersburg* | August 2014 – März 2016  
-* **Startup-Umsetzung:** Arbeitete in einem Startup an Unternehmenswebsites, Online-Shops und Sales-Funnel-Automatisierung.
-* **Drittanbieter-Integrationen:** Integrierte Dienste von Drittanbietern (Marktplätze, Mailing, Analytics).
+* **Startup-Lieferung:** In einem Startup gearbeitet, das Geschäftswebsites, Online-Shops und Verkaufsfunnel-Automatisierung erstellt.
+* **Drittanbieter-Integrationen:** Drittanbieter-Dienste (Marktplätze, Mailing, Analytik) integriert.
 * **Technologiestack:** PHP (CodeIgniter, Laravel, WordPress), JavaScript (Node.js, jQuery), MySQL, PostgreSQL, SQLite, Bootstrap.
 
 ---
 
 ## BILDUNG
-**Kyjiwer Berufskolleg, Kyjiw**  
-*Associate Degree in Computertechnik*  
+**Berufskolleg Kiew, Kiew**  
+*Assoziierter Abschluss in Computertechnologie*  
 September 2006 – Juni 2009
 
 ## SPRACHEN
