@@ -92,6 +92,15 @@ const highlightLines = (subject) => {
   return items.map((item) => `- ${typeof item === 'string' ? item : item.text}`).join('\n');
 };
 
+const servicesMd = (subject, sections) => {
+  if (!subject.services?.groups?.length) return '';
+  const groups = subject.services.groups
+    .map((group) => `**${group.label}**\n${group.items.map((item) => `- ${item}`).join('\n')}`)
+    .join('\n\n');
+  const notes = [subject.services.engagement, subject.services.authorization].filter(Boolean).join('\n\n');
+  return `\n## ${(sections.services ?? 'Services').toUpperCase()}\n${groups}${notes ? `\n\n${notes}` : ''}\n`;
+};
+
 const educationMd = (profile, education, { italicFocus = true } = {}) =>
   education
     .map((e) => {
@@ -115,6 +124,7 @@ ${docHeadline(profile, job)}${bullets ? `\n${bullets}` : ''}`;
     .join('\n\n');
 
   const highlights = highlightLines(subject);
+  const services = servicesMd(subject, s);
   const certifications = subject.certifications?.length
     ? `\n## ${s.certifications.toUpperCase()}\n${subject.certifications.map((c) => `- **${c.issuer} (${c.year}):** ${c.items.join(', ')}`).join('\n')}\n`
     : '';
@@ -124,7 +134,7 @@ ${contactBlock(subject)}
 
 ## ${s.summary.toUpperCase()}
 ${subject.summary.resume ?? subject.summary.site}
-${highlights ? `\n${highlights}\n` : '\n'}
+${highlights ? `\n${highlights}\n` : '\n'}${services}
 ## ${l.skills.toUpperCase()}
 ${subject.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n')}
 
@@ -172,7 +182,7 @@ ${contactBlock(subject)}
 
 ## ${s.summary.toUpperCase()}
 ${summary}
-${achievements}
+${achievements}${servicesMd(subject, s)}
 ## ${l.core_skills.toUpperCase()}
 ${subject.skills.map((g) => `- **${g.label}:** ${g.items.join(', ')}`).join('\n')}
 

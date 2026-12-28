@@ -15,6 +15,28 @@ Full-stack experience across TypeScript, Angular, NestJS, PHP (Laravel, Symfony)
 - Integrated AI solutions for documentation assistance, system navigation/search, and image generation.
 - Designed and maintained AWS microservices integration and clean APIs.
 
+## SERVICES
+**Foundation & Visibility**
+- Log collection, monitoring & alerting setup (Grafana/Loki, Wazuh, Elastic)
+
+**Security**
+- Penetration testing (web apps & infrastructure)
+- Continuous dependency monitoring at any depth (npm, pip, Composer) incl. dependency graph analysis
+- Container, CI/CD and secrets security review
+- Security code review
+
+**AI Security**
+- AI agent & LLM security audits: permissions, prompt injection, MCP servers & plugins, agent config files
+- LLM red-teaming
+
+**AI Automation**
+- Secure AI agents for Jira / Linear / Trello workflows
+- Private on-prem LLM deployments
+
+Engagement model: paid audit -> hardening/preparation project -> monitoring & support subscription.
+
+All testing is performed only with the client's written authorization and agreed scope.
+
 ## CORE TECHNICAL SKILLS
 - **Languages:** TypeScript, JavaScript, Python, PHP, C#
 - **Frontend Frameworks:** Angular, Vue.js

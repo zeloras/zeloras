@@ -110,7 +110,7 @@ ${profile.company.overview.map((p) => `  <p>${inlineHtml(p)}</p>`).join('\n')}
 ${profile.company.specialties.map((s) => `    <li>${inlineHtml(s)}</li>`).join('\n')}
   </ul>
 </div>
-
+${renderServices(profile.company.services, profile.ui.sections.services)}
 <div class="section">
   <h2>${escapeHtml(profile.ui.sections.company_details)}</h2>
   <div class="meta-grid">
@@ -143,6 +143,30 @@ ${profile.company.specialties.map((s) => `    <li>${inlineHtml(s)}</li>`).join('
   );
 }
 
+function renderServices(services, heading) {
+  if (!services?.groups?.length) return '';
+  const groups = services.groups
+    .map(
+      (group) => `  <div class="subsection service-group">
+    <p class="job-title">${escapeHtml(group.label)}</p>
+    <ul>
+${group.items.map((item) => `      <li>${inlineHtml(item)}</li>`).join('\n')}
+    </ul>
+  </div>`,
+    )
+    .join('\n');
+  const notes = [services.engagement, services.authorization]
+    .filter(Boolean)
+    .map((note) => `  <p>${inlineHtml(note)}</p>`)
+    .join('\n');
+  return `<div class="section services">
+  <h2>${escapeHtml(heading)}</h2>
+${groups}
+${notes}
+</div>
+`;
+}
+
 function teamMembers(source) {
   return source.team?.length ? source.team : [{ id: 'person', from: 'person', page: 'cv' }];
 }
@@ -162,7 +186,7 @@ function renderTeamCard({ member, localized, profile, source, lang, dir }) {
   }
 
   const role = [localized.role, member.engagement].filter(Boolean).join(' · ');
-  const displayName = localized.name ?? member.name;
+  const displayName = member.localized_names?.[lang] ?? localized.name ?? member.name;
   const links = member.links ?? [];
   const internalCv = member.page ? dirUrl(dir, langDir(source, lang, member.page)) : '';
   const externalCv = links.find((link) => link.id === 'cv');
@@ -316,7 +340,7 @@ ${downloads}
   <p>${inlineHtml(subject.summary.site)}</p>
 </div>
 ${achievements ? `${achievements}\n` : ''}
-<div class="section">
+${subject.services?.groups?.length ? `${renderServices(subject.services, profile.ui.sections.services)}\n` : ''}<div class="section">
   <h2>${escapeHtml(profile.ui.sections.skills)}</h2>
   <ul>
 ${subject.skills
