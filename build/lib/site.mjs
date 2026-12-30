@@ -96,7 +96,7 @@ export function renderCompany({ profile, source, lang }) {
   <img class="logo" src="${asset(source.site.logo)}" alt="${escapeHtml(source.company.name)} logo" />
   <h1>${escapeHtml(source.company.name)}</h1>
 </div>
-<p class="company-name">${escapeHtml(profile.company.subtitle)}</p>
+<p class="company-name">${escapeHtml(profile.company.headline ?? profile.company.subtitle)}</p>
 <p class="tagline">${escapeHtml(profile.company.tagline)}</p>
 
 <div class="section">
@@ -133,8 +133,8 @@ ${renderServices(profile.company.services, profile.ui.sections.services)}
         lang,
         dir,
         pagePath: PAGES.home,
-        title: `${source.company.name} — ${profile.company.subtitle}`,
-        description: profile.company.tagline,
+        title: `${source.company.name} | ${profile.company.subtitle}`,
+        description: profile.company.subtitle,
       }),
       nav: nav({ profile, source, lang, dir, active: 'home', pagePath: PAGES.home }),
       footer: footer(profile, source),

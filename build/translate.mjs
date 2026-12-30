@@ -186,6 +186,8 @@ const SKIP = [
   'team.*.name',
   'team.*.localized_names',
   'company.services.groups.*.id',
+  'company.i18n',
+  'team.*.services.groups.*.id',
   'team.*.email',
   'team.*.engagement',
   'team.*.photo',

@@ -132,7 +132,7 @@ test('falls back to OpenRouter when Ollama Cloud returns 401', async () => {
       MODELS_ENDPOINT: ollama.url,
       OPENROUTER_ENDPOINT: openrouter.url,
       MODELS_MODEL: 'glm-5.2',
-    });
+    }, ['--lang=ru', '--force']);
 
     assert.equal(result.code, 0, result.output);
     assert.match(result.output, /falling back to OpenRouter/i);
@@ -166,7 +166,7 @@ test('uses OpenRouter when OLLAMA_API_KEY is missing', async () => {
       OPENROUTER_API_KEY: 'openrouter-test-key',
       OPENROUTER_ENDPOINT: openrouter.url,
       OPENROUTER_MODEL: 'google/gemini-2.5-flash',
-    });
+    }, ['--lang=ru', '--force']);
 
     assert.equal(result.code, 0, result.output);
     assert.ok(openrouterRequests.length >= 1);
@@ -197,7 +197,7 @@ test('keeps using Ollama Cloud when it succeeds', async () => {
       MODELS_ENDPOINT: ollama.url,
       OPENROUTER_ENDPOINT: openrouter.url,
       MODELS_MODEL: 'glm-5.2',
-    });
+    }, ['--lang=ru', '--force']);
 
     assert.equal(result.code, 0, result.output);
     assert.ok(ollamaRequests.length >= 1);
@@ -231,7 +231,7 @@ test('falls back to OpenAI when OpenRouter also fails', async () => {
       MODELS_ENDPOINT: ollama.url,
       OPENROUTER_ENDPOINT: openrouter.url,
       OPENAI_ENDPOINT: openai.url,
-    });
+    }, ['--lang=ru', '--force']);
 
     assert.equal(result.code, 0, result.output);
     assert.match(result.output, /falling back to OpenAI/i);
@@ -261,7 +261,7 @@ test('leaves cached translations in place when every provider fails', async () =
       OPENROUTER_API_KEY: 'openrouter-test-key',
       MODELS_ENDPOINT: ollama.url,
       OPENROUTER_ENDPOINT: openrouter.url,
-    });
+    }, ['--lang=ru', '--force']);
 
     assert.equal(result.code, 1, result.output);
     assert.match(result.output, /Translation failed/);
@@ -276,7 +276,7 @@ test('leaves cached translations in place when every provider fails', async () =
 test('skips translation when no provider keys are set', async () => {
   restoreTranslations();
   const before = fs.readFileSync(path.join(ROOT, 'data/translations/ru.yaml'), 'utf8');
-  const result = await runTranslate({});
+  const result = await runTranslate({}, ['--lang=ru', '--force']);
   assert.equal(result.code, 0, result.output);
   assert.match(result.output, /Skipping ru/);
   assert.equal(fs.readFileSync(path.join(ROOT, 'data/translations/ru.yaml'), 'utf8'), before);
@@ -303,7 +303,7 @@ test('does not rewrite a language whose source hash is current', async () => {
     const first = await runTranslate({
       OLLAMA_API_KEY: 'ollama-test-key',
       MODELS_ENDPOINT: ollama.url,
-    });
+    }, ['--lang=ru', '--force']);
     assert.equal(first.code, 0, first.output);
     const callsAfterFirst = ollamaRequests.length;
     assert.ok(callsAfterFirst >= 1);

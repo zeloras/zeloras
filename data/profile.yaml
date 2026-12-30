@@ -106,70 +106,209 @@ person:
 
 company:
   name: devjcat LLC
-  subtitle: Boutique B2B Technology Consultancy
+  # Browser title and meta description.
+  subtitle: Cybersecurity, AI Security & Secure Software Development
+  headline: >-
+    Penetration testing and security audits for applications, infrastructure and AI
   tagline: >-
-    Custom software engineering, AI integration, preventive cybersecurity, and advanced IT solutions
-    for global businesses.
+    devjcat LLC is a remote team of two. Nick Ponych leads our security work from January 2027, and
+    Vitalii Gerasimov develops AI agents and custom software. You can order a security audit of an
+    existing system or include a security review in a new development project.
   team_tagline: Meet the people behind devjcat LLC.
   overview:
     - >-
-      devjcat LLC is a boutique B2B technology consultancy specializing in custom software
-      engineering, artificial intelligence integration, and advanced IT solutions. We partner with
-      global businesses to build scalable, high-performance applications and automate complex
-      technical workflows.
+      devjcat LLC is a remote team of two. Nick Ponych leads our security work from January 2027,
+      and Vitalii Gerasimov develops AI agents and custom software.
     - >-
-      With over 15 years of commercial engineering experience, our core expertise lies in backend
-      architecture, modern full-stack development, and cutting-edge AI systems (including LLM
-      Agents, LangGraph, and Model Context Protocol). From refactoring legacy code to designing
-      sophisticated multi-agent infrastructures, we deliver clean, maintainable, and efficient
-      solutions tailored to our clients' unique business needs.
+      We provide cybersecurity, AI security and secure AI agents, and secure software development.
+      You can order a security audit of an existing system or include a security review in a new
+      development project.
     - >-
-      Operating entirely remotely, we provide dedicated B2B contracting and consulting services to
-      enterprise clients across the United Kingdom, Europe, and worldwide.
-    - >-
-      We also provide cybersecurity and AI services with External Partner Nick Ponych:
-      foundation and visibility, security review and testing, AI security, and AI automation.
-      All testing is performed only with the client's written authorization and agreed scope.
+      All security testing is performed only with the client's written authorization and within an
+      agreed scope.
   specialties:
-    - Custom Software Development
-    - Artificial Intelligence & LLM Integrations
+    - Cybersecurity
+    - AI Security & Secure AI Agents
+    - Secure Software Development
     - Foundation & Visibility
-    - Security
-    - AI Security
     - AI Automation
     - Python (Django), Node.js, and modern frontend frameworks
     - Technical Architecture & IT Consulting
     - B2B Engineering Contracting
   services:
     groups:
-      - id: foundation
-        label: Foundation & Visibility
-        items:
-          - Log collection, monitoring & alerting setup (Grafana/Loki, Wazuh, Elastic)
-      - id: security
-        label: Security
-        items:
-          - Penetration testing (web apps & infrastructure)
-          - Continuous dependency monitoring at any depth (npm, pip, Composer) incl. dependency graph analysis
-          - Container, CI/CD and secrets security review
-          - Security code review
-      - id: ai-security
-        label: AI Security
+      - id: cybersecurity
+        label: Cybersecurity
         items:
           - >-
-            AI agent & LLM security audits: permissions, prompt injection, MCP servers & plugins,
-            agent config files
-          - LLM red-teaming
-      - id: ai-automation
-        label: AI Automation
+            Penetration tests, code and dependency audits, and reviews of containers, CI/CD
+            pipelines and secrets, followed by monitoring and support subscriptions.
+      - id: ai-security
+        label: AI Security & Secure AI Agents
         items:
-          - Secure AI agents for Jira / Linear / Trello workflows
-          - Private on-prem LLM deployments
+          - >-
+            AI agents built with limited permissions, audits of existing LLM applications, and LLM
+            red-teaming.
+      - id: secure-software
+        label: Secure Software Development
+        items:
+          - >-
+            Backend systems, web applications and integrations in Python and Node.js, with an
+            optional security code review before release.
     engagement: >-
       Engagement model: paid audit -> hardening/preparation project -> monitoring & support
       subscription.
     authorization: >-
-      All testing is performed only with the client's written authorization and agreed scope.
+      All security testing is performed only with the client's written authorization and within an
+      agreed scope.
+  # Approved locale copy. Applied after machine translation so these strings stay exact.
+  i18n:
+    ru:
+      subtitle: Кибербезопасность, безопасность ИИ и защищённая разработка
+      headline: Пентесты и аудит безопасности приложений, инфраструктуры и ИИ
+      tagline: >-
+        devjcat LLC работает удалённо, в команде два человека. Ник Понич с января 2027 года отвечает
+        за безопасность, а Виталий Герасимов разрабатывает ИИ-агентов и ПО на заказ. Можно заказать
+        проверку действующей системы или включить аудит безопасности в новый проект.
+      overview:
+        - >-
+          devjcat LLC работает удалённо, в команде два человека. Ник Понич с января 2027 года
+          отвечает за безопасность, а Виталий Герасимов разрабатывает ИИ-агентов и ПО на заказ.
+        - >-
+          Мы оказываем услуги по кибербезопасности, безопасности ИИ и защищённым ИИ-агентам, а также
+          безопасной разработке ПО. Можно заказать проверку действующей системы или включить аудит
+          безопасности в новый проект.
+        - >-
+          Все проверки безопасности проводятся только с письменного разрешения клиента и в
+          согласованных рамках.
+      specialties:
+        - Кибербезопасность
+        - Безопасность ИИ и защищённые ИИ-агенты
+        - Безопасная разработка ПО
+        - Фундамент и видимость
+        - Автоматизация ИИ
+        - Python (Django), Node.js и современные фронтенд-фреймворки
+        - Техническая архитектура и ИТ-консалтинг
+        - B2B Инженерный контракт
+      services:
+        groups:
+          - label: Кибербезопасность
+            items:
+              - >-
+                Пентесты, аудит кода и зависимостей, проверка контейнеров, CI/CD и секретов, а также
+                ежемесячная подписка на мониторинг и поддержку.
+          - label: Безопасность ИИ и защищённые ИИ-агенты
+            items:
+              - >-
+                Разработка ИИ-агентов с ограниченными правами доступа, аудит действующих
+                LLM-приложений и red-teaming LLM.
+          - label: Безопасная разработка ПО
+            items:
+              - >-
+                Бэкенд, веб-приложения и интеграции на Python и Node.js; перед выпуском можно
+                заказать аудит безопасности кода.
+        authorization: >-
+          Все проверки безопасности проводятся только с письменного разрешения клиента и в
+          согласованных рамках.
+    de:
+      subtitle: Cybersicherheit, KI-Sicherheit und sichere Softwareentwicklung
+      headline: >-
+        Penetrationstests und Sicherheitsaudits für Anwendungen, Infrastruktur und KI
+      tagline: >-
+        devjcat LLC ist ein Remote-Team aus zwei Personen. Nick Ponych leitet unsere Sicherheitsarbeit
+        ab Januar 2027, und Vitalii Gerasimov entwickelt KI-Agenten und individuelle Software. Sie
+        können ein Sicherheitsaudit eines bestehenden Systems beauftragen oder eine
+        Sicherheitsprüfung in ein neues Entwicklungsprojekt aufnehmen.
+      overview:
+        - >-
+          devjcat LLC ist ein Remote-Team aus zwei Personen. Nick Ponych leitet unsere
+          Sicherheitsarbeit ab Januar 2027, und Vitalii Gerasimov entwickelt KI-Agenten und
+          individuelle Software.
+        - >-
+          Wir bieten Cybersicherheit, KI-Sicherheit und sichere KI-Agenten sowie sichere
+          Softwareentwicklung. Sie können ein Sicherheitsaudit eines bestehenden Systems beauftragen
+          oder eine Sicherheitsprüfung in ein neues Entwicklungsprojekt aufnehmen.
+        - >-
+          Alle Sicherheitsprüfungen werden nur mit der schriftlichen Genehmigung des Kunden und in
+          einem vereinbarten Umfang durchgeführt.
+      specialties:
+        - Cybersicherheit
+        - KI-Sicherheit und sichere KI-Agenten
+        - Sichere Softwareentwicklung
+        - Grundlage und Sichtbarkeit
+        - KI-Automatisierung
+        - Python (Django), Node.js und moderne Frontend-Frameworks
+        - Technische Architektur und IT-Beratung
+        - B2B Engineering-Vertragswesen
+      services:
+        groups:
+          - label: Cybersicherheit
+            items:
+              - >-
+                Penetrationstests, Code- und Abhängigkeitsaudits sowie Prüfungen von Containern,
+                CI/CD-Pipelines und Secrets, gefolgt von Monitoring- und Support-Abonnements.
+          - label: KI-Sicherheit und sichere KI-Agenten
+            items:
+              - >-
+                KI-Agenten mit begrenzten Berechtigungen, Audits bestehender LLM-Anwendungen und
+                LLM-Red-Teaming.
+          - label: Sichere Softwareentwicklung
+            items:
+              - >-
+                Backend-Systeme, Webanwendungen und Integrationen in Python und Node.js, mit
+                optionaler Sicherheitsprüfung des Codes vor der Veröffentlichung.
+        authorization: >-
+          Alle Sicherheitsprüfungen werden nur mit der schriftlichen Genehmigung des Kunden und in
+          einem vereinbarten Umfang durchgeführt.
+    es:
+      subtitle: Ciberseguridad, seguridad de IA y desarrollo de software seguro
+      headline: >-
+        Pruebas de penetración y auditorías de seguridad para aplicaciones, infraestructura e IA
+      tagline: >-
+        devjcat LLC es un equipo remoto de dos personas. Nick Ponych dirige el área de seguridad a
+        partir de enero de 2027, y Vitalii Gerasimov desarrolla agentes de IA y software a medida.
+        Puede solicitar cada servicio por separado o incluir una revisión de seguridad en un
+        proyecto nuevo.
+      overview:
+        - >-
+          devjcat LLC es un equipo remoto de dos personas. Nick Ponych dirige el área de seguridad a
+          partir de enero de 2027, y Vitalii Gerasimov desarrolla agentes de IA y software a medida.
+        - >-
+          Ofrecemos ciberseguridad, seguridad de IA y agentes seguros, y desarrollo de software
+          seguro. Puede solicitar cada servicio por separado o incluir una revisión de seguridad en
+          un proyecto nuevo.
+        - >-
+          Todas las pruebas de seguridad se realizan únicamente con la autorización por escrito del
+          cliente y dentro del alcance acordado.
+      specialties:
+        - Ciberseguridad
+        - Seguridad de IA y agentes seguros
+        - Desarrollo de software seguro
+        - Fundación y Visibilidad
+        - Automatización de IA
+        - Python (Django), Node.js y frameworks frontend modernos
+        - Arquitectura Técnica y Consultoría de TI
+        - Contratación de Ingeniería B2B
+      services:
+        groups:
+          - label: Ciberseguridad
+            items:
+              - >-
+                Pruebas de penetración, auditorías de código y dependencias, y revisión de
+                contenedores, CI/CD y secretos, con suscripciones mensuales de monitoreo y soporte.
+          - label: Seguridad de IA y agentes seguros
+            items:
+              - >-
+                Desarrollo de agentes de IA con permisos limitados, auditorías de aplicaciones LLM
+                existentes y pruebas de red team para LLM.
+          - label: Desarrollo de software seguro
+            items:
+              - >-
+                Sistemas backend, aplicaciones web e integraciones en Python y Node.js, con la
+                opción de revisar la seguridad del código antes de la publicación.
+        authorization: >-
+          Todas las pruebas de seguridad se realizan únicamente con la autorización por escrito del
+          cliente y dentro del alcance acordado.
   details:
     founder: Vitalii Gerasimov
     website: https://devjcat.com
@@ -201,6 +340,37 @@ team:
     photo: assets/images/mp.jpg
     page: cv/ponich
     slug: ponich
+    # Keep the partner CV services unchanged while the company homepage is repositioned.
+    services:
+      groups:
+        - id: foundation
+          label: Foundation & Visibility
+          items:
+            - Log collection, monitoring & alerting setup (Grafana/Loki, Wazuh, Elastic)
+        - id: security
+          label: Security
+          items:
+            - Penetration testing (web apps & infrastructure)
+            - Continuous dependency monitoring at any depth (npm, pip, Composer) incl. dependency graph analysis
+            - Container, CI/CD and secrets security review
+            - Security code review
+        - id: ai-security
+          label: AI Security
+          items:
+            - >-
+              AI agent & LLM security audits: permissions, prompt injection, MCP servers & plugins,
+              agent config files
+            - LLM red-teaming
+        - id: ai-automation
+          label: AI Automation
+          items:
+            - Secure AI agents for Jira / Linear / Trello workflows
+            - Private on-prem LLM deployments
+      engagement: >-
+        Engagement model: paid audit -> hardening/preparation project -> monitoring & support
+        subscription.
+      authorization: >-
+        All testing is performed only with the client's written authorization and agreed scope.
     title: >-
       Software Engineer, AI Enablement Lead & External Partner — Cybersecurity & AI Enablement
       (devjcat LLC)
