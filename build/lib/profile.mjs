@@ -31,13 +31,19 @@ function merge(base, overlay) {
 /**
  * The profile for one language: English source, optionally overlaid with a
  * cached translation. Missing translations silently fall back to English.
+ * Approved locale copy in company.i18n is applied last so it stays exact.
  */
 export function loadProfile(lang) {
   const source = loadSource();
   if (lang === source.site.default_language) return { ...source, lang };
   const raw = readIfExists(abs(translationFile(lang)));
   const overlay = raw ? yaml.load(raw) : null;
-  return { ...merge(source, overlay), lang, _translated: Boolean(overlay) };
+  const merged = merge(source, overlay);
+  const pinned = source.company?.i18n?.[lang];
+  if (pinned && merged.company) {
+    merged.company = merge(merged.company, pinned);
+  }
+  return { ...merged, lang, _translated: Boolean(overlay) };
 }
 
 export const languages = (source = loadSource()) => source.site.languages ?? [source.site.default_language];
