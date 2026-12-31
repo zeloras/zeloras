@@ -12,12 +12,15 @@ person:
     site: >-
       KI / Full-Stack Python Ingenieur mit über 15 Jahren kommerzieller Erfahrung in der
       Softwareentwicklung. Derzeit ein Artificial Intelligence Engineer bei Improvado, der
-      LLM-Agenten, RAG-Pipelines und automatisierte Analysen erstellt, während ich devjcat LLC als
-      Boutique-B2B-Ingenieur- und KI-Beratung leite. Erfahren in Python (Django, DRF, FastAPI), PHP
-      (Laravel), C# (.NET) und JavaScript (Node.js, Vue.js, Angular, Next.js). Starker Hintergrund
-      in Netzwerksicherheit und Softwareengineering. Leidenschaftlich daran interessiert, reale
-      Geschäftsprobleme zu lösen, effiziente Systeme zu bauen und Entwickler zu betreuen.
-      Interessiert an KI-Tools, Automatisierung und unterstützender Technologie wie Prothesen.
+      LLM-Agenten, RAG-Pipelines und automatisierte Analysen erstellt. Außerdem arbeite ich bei
+      devjcat LLC, einem Remote-Unternehmen aus zwei Personen für Cybersicherheit und
+      Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027, und ich
+      entwickle KI-Agenten und individuelle Software. Erfahren in Python (Django, DRF, FastAPI),
+      PHP (Laravel), C# (.NET) und JavaScript (Node.js, Vue.js, Angular, Next.js). Starker
+      Hintergrund in Netzwerksicherheit und Softwareengineering. Leidenschaftlich daran
+      interessiert, reale Geschäftsprobleme zu lösen, effiziente Systeme zu bauen und Entwickler
+      zu betreuen. Interessiert an KI-Tools, Automatisierung und unterstützender Technologie wie
+      Prothesen.
     resume: >-
       Senior Full-Stack Python Ingenieur mit über 15 Jahren praktischer kommerzieller Erfahrung in
       der Softwareentwicklung. Leidenschaftlich daran interessiert, sauberen, effizienten Code zu
@@ -32,8 +35,10 @@ person:
         Python, Angular) zu modernem KI-Engineering.
       - >-
         Derzeit ein KI-Ingenieur bei Improvado, der LLM-basierte Agenten, RAG-Pipelines und
-        automatisierte Analysen für eine Marketingdatenplattform erstellt, während ich devjcat LLC
-        als B2B-Ingenieurdienstleistung leite. Fokussiert auf autonome Softwareentwicklung:
+        automatisierte Analysen für eine Marketingdatenplattform erstellt. Außerdem arbeite ich bei
+        devjcat LLC, einem Remote-Unternehmen aus zwei Personen für Cybersicherheit und
+        Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027, und ich
+        entwickle KI-Agenten und individuelle Software. Fokussiert auf autonome Softwareentwicklung:
         Multi-Agenten-Systeme, LLM-gesteuerte Automatisierungs-Workflows und automatisierte
         Code-Review-Pipelines unter Verwendung von LangGraph, Model Context Protocol (MCP), n8n und
         Google ADK. Starker Befürworter, ein praktischer Individual Contributor (IC) zu sein, der
@@ -304,9 +309,9 @@ experience:
   - role: Gründer / Software Engineer
     location: Cheyenne, WY
     summary: >-
-      Bereitstellung von hochwertigen B2B-Softwareengineering- und technischen Beratungsdiensten für
-      internationale Unternehmenskunden, spezialisiert auf AI-Integration und
-      Workflow-Automatisierung.
+      devjcat LLC ist ein Remote-Unternehmen aus zwei Personen für Cybersicherheit und
+      Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027. Ich entwickle
+      KI-Agenten und individuelle Software.
     bullets:
       - lead: Autonome Code-Überprüfungs-Pipeline
         text: >-

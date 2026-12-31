@@ -1,13 +1,13 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # VITALII GERASIMOV
 **Senior AI / Python Engineer | LLM Agents, LangGraph & MCP**  
-Tbilisi, Georgia | +995 599 089 376  
-social_zeloras.hepi6@8shield.net | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
+Tbilisi, Georgia  
+business@devjcat.com | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
 
 ## PROFESSIONAL SUMMARY
 Senior Full-stack Python Engineer with over 15 years of hands-on commercial experience in software development. Passionate about writing clean, efficient code and building intelligent, cutting-edge solutions that solve real business challenges. Transitioned from classic enterprise development (.NET, Python, Angular) to cutting-edge AI engineering.
 
-Currently an AI Engineer at Improvado, building LLM-based agents, RAG pipelines, and automated analytics for a marketing data platform, while running devjcat LLC as a B2B engineering consultancy. Focused on Autonomous Software Engineering: multi-agent systems, LLM-driven automation workflows, and automated code-review pipelines using LangGraph, Model Context Protocol (MCP), n8n, and Google ADK. Strong advocate for being a hands-on Individual Contributor (IC) who drives architecture and writes production-ready code.
+Currently an AI Engineer at Improvado, building LLM-based agents, RAG pipelines, and automated analytics for a marketing data platform. I also work at devjcat LLC, a remote two-person cybersecurity and software development company. Nick Ponych leads security work from January 2027, and I build AI agents and custom software. Focused on Autonomous Software Engineering: multi-agent systems, LLM-driven automation workflows, and automated code-review pipelines using LangGraph, Model Context Protocol (MCP), n8n, and Google ADK. Strong advocate for being a hands-on Individual Contributor (IC) who drives architecture and writes production-ready code.
 
 ## CORE TECHNICAL SKILLS
 - **Languages:** Python, JavaScript/TypeScript, SQL, PHP, C#
@@ -34,7 +34,7 @@ AI engineer on a marketing analytics SaaS platform, building LLM-powered product
 
 **Founder / Software Engineer**  
 *devjcat LLC, Cheyenne, WY (Remote)* | April 2026 – Present  
-Providing high-end B2B software engineering and technical consulting services to international enterprise clients, specializing in AI integration and workflow automation.
+devjcat LLC is a remote two-person cybersecurity and software development company. Nick Ponych leads security work from January 2027. I build AI agents and custom software.
 
 * **Autonomous Code Review Pipeline:** Architected and deployed an automated, LLM-driven code review system for GitHub commits using n8n, significantly reducing manual PR review time.
 * **AI Agent Development:** Built autonomous AI agents using Google ADK capable of deep project repository analysis, integrating custom Cursor skills so agents resolve tasks and generate end-to-end Pull Requests.

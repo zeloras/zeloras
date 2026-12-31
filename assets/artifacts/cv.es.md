@@ -1,13 +1,13 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # VITALII GERASIMOV
 **Ingeniero Senior de AI / Python | Agentes LLM, LangGraph & MCP**  
-Tiflis, Georgia | +995 599 089 376  
-social_zeloras.hepi6@8shield.net | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
+Tiflis, Georgia  
+business@devjcat.com | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
 
 ## RESUMEN PROFESIONAL
 Ingeniero Senior Full-stack Python con más de 15 años de experiencia práctica en desarrollo de software. Apasionado por escribir código limpio y eficiente y construir soluciones inteligentes y de vanguardia que resuelvan desafíos reales de negocio. Transición de desarrollo empresarial clásico (.NET, Python, Angular) a ingeniería de AI de vanguardia.
 
-Actualmente soy Ingeniero de AI en Improvado, construyendo agentes basados en LLM, pipelines RAG y analíticas automatizadas para una plataforma de datos de marketing, mientras dirijo devjcat LLC como una consultoría de ingeniería B2B. Enfocado en Ingeniería de Software Autónoma: sistemas multi-agente, flujos de trabajo de automatización impulsados por LLM y pipelines de revisión de código automatizados utilizando LangGraph, Model Context Protocol (MCP), n8n y Google ADK. Fuerte defensor de ser un Contribuyente Individual (IC) práctico que impulsa la arquitectura y escribe código listo para producción.
+Actualmente soy Ingeniero de AI en Improvado, construyendo agentes basados en LLM, pipelines RAG y analíticas automatizadas para una plataforma de datos de marketing. También trabajo en devjcat LLC, una empresa remota de dos personas de ciberseguridad y desarrollo de software. Nick Ponych dirige el área de seguridad a partir de enero de 2027, y yo desarrollo agentes de IA y software a medida. Enfocado en Ingeniería de Software Autónoma: sistemas multi-agente, flujos de trabajo de automatización impulsados por LLM y pipelines de revisión de código automatizados utilizando LangGraph, Model Context Protocol (MCP), n8n y Google ADK. Fuerte defensor de ser un Contribuyente Individual (IC) práctico que impulsa la arquitectura y escribe código listo para producción.
 
 ## HABILIDADES TÉCNICAS CLAVE
 - **Idiomas:** Python, JavaScript/TypeScript, SQL, PHP, C#
@@ -34,7 +34,7 @@ Ingeniero de IA en una plataforma SaaS de análisis de marketing, construyendo c
 
 **Fundador / Ingeniero de Software**  
 *devjcat LLC, Cheyenne, WY (Remoto)* | Abril 2026 – Presente  
-Proporcionando servicios de ingeniería de software B2B de alta gama y consultoría técnica a clientes empresariales internacionales, especializándose en integración de IA y automatización de flujos de trabajo.
+devjcat LLC es una empresa remota de dos personas de ciberseguridad y desarrollo de software. Nick Ponych dirige el área de seguridad a partir de enero de 2027. Yo desarrollo agentes de IA y software a medida.
 
 * **Pipeline de Revisión de Código Autónomo:** Arquitectado y desplegado un sistema de revisión de código automatizado, impulsado por LLM, para commits de GitHub utilizando n8n, reduciendo significativamente el tiempo de revisión manual de PR.
 * **Desarrollo de Agentes de IA:** Construido agentes de IA autónomos utilizando Google ADK capaces de análisis profundo de repositorios de proyectos, integrando habilidades personalizadas de Cursor para que los agentes resuelvan tareas y generen Pull Requests de extremo a extremo.

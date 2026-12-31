@@ -53,12 +53,13 @@ person:
     site: >-
       AI / Full-stack Python Engineer with over 15 years of commercial experience in software
       development. Currently an Artificial Intelligence Engineer at Improvado, building LLM agents,
-      RAG pipelines, and automated analytics, while running devjcat LLC as a boutique B2B
-      engineering and AI consultancy. Skilled in Python (Django, DRF, FastAPI), PHP (Laravel),
-      C# (.NET), and JavaScript (Node.js, Vue.js, Angular, Next.js). Strong background in network
-      security and software engineering. Passionate about solving real business problems, building
-      efficient systems, and mentoring developers. Interested in AI tools, automation, and
-      assistive technology like prosthetics.
+      RAG pipelines, and automated analytics. I also work at devjcat LLC, a remote two-person
+      cybersecurity and software development company. Nick Ponych leads security work from January
+      2027, and I build AI agents and custom software. Skilled in Python (Django, DRF, FastAPI),
+      PHP (Laravel), C# (.NET), and JavaScript (Node.js, Vue.js, Angular, Next.js). Strong
+      background in network security and software engineering. Passionate about solving real
+      business problems, building efficient systems, and mentoring developers. Interested in AI
+      tools, automation, and assistive technology like prosthetics.
     # assets/artifacts/resume.md — one dense paragraph
     resume: >-
       Senior Full-stack Python Engineer with over 15 years of hands-on commercial experience in
@@ -73,11 +74,13 @@ person:
         classic enterprise development (.NET, Python, Angular) to cutting-edge AI engineering.
       - >-
         Currently an AI Engineer at Improvado, building LLM-based agents, RAG pipelines, and
-        automated analytics for a marketing data platform, while running devjcat LLC as a B2B
-        engineering consultancy. Focused on Autonomous Software Engineering: multi-agent systems,
-        LLM-driven automation workflows, and automated code-review pipelines using LangGraph,
-        Model Context Protocol (MCP), n8n, and Google ADK. Strong advocate for being a hands-on
-        Individual Contributor (IC) who drives architecture and writes production-ready code.
+        automated analytics for a marketing data platform. I also work at devjcat LLC, a remote
+        two-person cybersecurity and software development company. Nick Ponych leads security work
+        from January 2027, and I build AI agents and custom software. Focused on Autonomous
+        Software Engineering: multi-agent systems, LLM-driven automation workflows, and automated
+        code-review pipelines using LangGraph, Model Context Protocol (MCP), n8n, and Google ADK.
+        Strong advocate for being a hands-on Individual Contributor (IC) who drives architecture
+        and writes production-ready code.
     # README.md — GitHub profile intro
     readme: >-
       I'm a full-stack developer with 15+ years of experience building backend-heavy web systems.
@@ -318,6 +321,132 @@ company:
     size: 0–10 employees
     address: Tbilisi 0160, Georgia
     founded: "2026"
+
+# Approved CV locale copy. Applied after machine translation so these strings stay exact.
+i18n:
+  ru:
+    person:
+      summary:
+        site: >-
+          AI / Full-stack Python Инженер с более чем 15-летним коммерческим опытом в разработке
+          программного обеспечения. В настоящее время Инженер Искусственного Интеллекта в Improvado,
+          занимаюсь созданием LLM агентов, RAG пайплайнов и автоматизированной аналитики. Также
+          работаю в devjcat LLC, удалённой компании из двух человек в сфере кибербезопасности и
+          разработки ПО. Ник Понич с января 2027 года отвечает за безопасность, а я разрабатываю
+          ИИ-агентов и ПО на заказ. Обладаю навыками в Python (Django, DRF, FastAPI), PHP (Laravel),
+          C# (.NET) и JavaScript (Node.js, Vue.js, Angular, Next.js). Имею сильный опыт в сетевой
+          безопасности и разработке программного обеспечения. Увлечен решением реальных
+          бизнес-проблем, созданием эффективных систем и наставничеством для разработчиков.
+          Интересуюсь инструментами AI, автоматизацией и вспомогательными технологиями, такими как
+          протезы.
+        cv:
+          - >-
+            Старший Full-stack Python Инженер с более чем 15-летним практическим коммерческим опытом в
+            разработке программного обеспечения. Увлечен написанием чистого, эффективного кода и
+            созданием интеллектуальных, передовых решений, которые решают реальные бизнес-задачи.
+            Перешел от классической разработки для предприятий (.NET, Python, Angular) к передовой AI
+            инженерии.
+          - >-
+            В настоящее время AI Инженер в Improvado, занимаюсь созданием LLM-агентов, RAG пайплайнов и
+            автоматизированной аналитики для платформы маркетинговых данных. Также работаю в
+            devjcat LLC, удалённой компании из двух человек в сфере кибербезопасности и разработки ПО.
+            Ник Понич с января 2027 года отвечает за безопасность, а я разрабатываю ИИ-агентов и ПО на
+            заказ. Сосредоточен на Автономной Инженерии Программного Обеспечения: мультиагентные
+            системы, автоматизированные рабочие процессы на основе LLM и автоматизированные пайплайны
+            проверки кода с использованием LangGraph, Model Context Protocol (MCP), n8n и Google ADK.
+            Являюсь сильным сторонником активного участия в качестве Индивидуального Участника (IC),
+            который управляет архитектурой и пишет код, готовый к производству.
+      highlights:
+        - text: >-
+            Глубокая экспертиза в разработке мультиагентных систем, RAG пайплайнов и
+            автоматизированных рабочих процессов на основе LLM с использованием LangGraph, Llamaindex,
+            Model Context Protocol (MCP), n8n и Google ADK.
+    experience:
+      - {}
+      - summary: >-
+          devjcat LLC работает удалённо, в команде два человека. Компания занимается
+          кибербезопасностью и разработкой ПО. Ник Понич с января 2027 года отвечает за безопасность,
+          а я разрабатываю ИИ-агентов и ПО на заказ.
+        bullets:
+          - {}
+          - {}
+          - text: >-
+              Проектирование и реализация мультиагентных систем и решений на основе AI с
+              использованием LangGraph и MCP.
+  de:
+    person:
+      summary:
+        site: >-
+          KI / Full-Stack Python Ingenieur mit über 15 Jahren kommerzieller Erfahrung in der
+          Softwareentwicklung. Derzeit ein Artificial Intelligence Engineer bei Improvado, der
+          LLM-Agenten, RAG-Pipelines und automatisierte Analysen erstellt. Außerdem arbeite ich bei
+          devjcat LLC, einem Remote-Unternehmen aus zwei Personen für Cybersicherheit und
+          Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027, und ich
+          entwickle KI-Agenten und individuelle Software. Erfahren in Python (Django, DRF, FastAPI),
+          PHP (Laravel), C# (.NET) und JavaScript (Node.js, Vue.js, Angular, Next.js). Starker
+          Hintergrund in Netzwerksicherheit und Softwareengineering. Leidenschaftlich daran
+          interessiert, reale Geschäftsprobleme zu lösen, effiziente Systeme zu bauen und Entwickler
+          zu betreuen. Interessiert an KI-Tools, Automatisierung und unterstützender Technologie wie
+          Prothesen.
+        cv:
+          - >-
+            Senior Full-Stack Python Ingenieur mit über 15 Jahren praktischer kommerzieller Erfahrung in
+            der Softwareentwicklung. Leidenschaftlich daran interessiert, sauberen, effizienten Code zu
+            schreiben und intelligente, moderne Lösungen zu entwickeln, die reale
+            Geschäftsherausforderungen lösen. Wechselte von klassischer Unternehmensentwicklung (.NET,
+            Python, Angular) zu modernem KI-Engineering.
+          - >-
+            Derzeit ein KI-Ingenieur bei Improvado, der LLM-basierte Agenten, RAG-Pipelines und
+            automatisierte Analysen für eine Marketingdatenplattform erstellt. Außerdem arbeite ich bei
+            devjcat LLC, einem Remote-Unternehmen aus zwei Personen für Cybersicherheit und
+            Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027, und ich
+            entwickle KI-Agenten und individuelle Software. Fokussiert auf autonome Softwareentwicklung:
+            Multi-Agenten-Systeme, LLM-gesteuerte Automatisierungs-Workflows und automatisierte
+            Code-Review-Pipelines unter Verwendung von LangGraph, Model Context Protocol (MCP), n8n und
+            Google ADK. Starker Befürworter, ein praktischer Individual Contributor (IC) zu sein, der
+            Architektur vorantreibt und produktionsbereiten Code schreibt.
+    experience:
+      - {}
+      - summary: >-
+          devjcat LLC ist ein Remote-Unternehmen aus zwei Personen für Cybersicherheit und
+          Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027. Ich entwickle
+          KI-Agenten und individuelle Software.
+  es:
+    person:
+      summary:
+        site: >-
+          Ingeniero de AI / Full-stack Python con más de 15 años de experiencia comercial en desarrollo
+          de software. Actualmente soy Ingeniero de Inteligencia Artificial en Improvado, construyendo
+          agentes LLM, pipelines RAG y analíticas automatizadas. También trabajo en devjcat LLC, una
+          empresa remota de dos personas de ciberseguridad y desarrollo de software. Nick Ponych dirige
+          el área de seguridad a partir de enero de 2027, y yo desarrollo agentes de IA y software a
+          medida. Experto en Python (Django, DRF, FastAPI), PHP (Laravel), C# (.NET) y JavaScript
+          (Node.js, Vue.js, Angular, Next.js). Sólida experiencia en seguridad de redes e ingeniería de
+          software. Apasionado por resolver problemas reales de negocio, construir sistemas eficientes y
+          mentorear a desarrolladores. Interesado en herramientas de AI, automatización y tecnología
+          asistencial como prótesis.
+        cv:
+          - >-
+            Ingeniero Senior Full-stack Python con más de 15 años de experiencia práctica en desarrollo
+            de software. Apasionado por escribir código limpio y eficiente y construir soluciones
+            inteligentes y de vanguardia que resuelvan desafíos reales de negocio. Transición de
+            desarrollo empresarial clásico (.NET, Python, Angular) a ingeniería de AI de vanguardia.
+          - >-
+            Actualmente soy Ingeniero de AI en Improvado, construyendo agentes basados en LLM, pipelines
+            RAG y analíticas automatizadas para una plataforma de datos de marketing. También trabajo en
+            devjcat LLC, una empresa remota de dos personas de ciberseguridad y desarrollo de software.
+            Nick Ponych dirige el área de seguridad a partir de enero de 2027, y yo desarrollo agentes
+            de IA y software a medida. Enfocado en Ingeniería de Software Autónoma: sistemas
+            multi-agente, flujos de trabajo de automatización impulsados por LLM y pipelines de revisión
+            de código automatizados utilizando LangGraph, Model Context Protocol (MCP), n8n y Google
+            ADK. Fuerte defensor de ser un Contribuyente Individual (IC) práctico que impulsa la
+            arquitectura y escribe código listo para producción.
+    experience:
+      - {}
+      - summary: >-
+          devjcat LLC es una empresa remota de dos personas de ciberseguridad y desarrollo de software.
+          Nick Ponych dirige el área de seguridad a partir de enero de 2027. Yo desarrollo agentes de IA
+          y software a medida.
 
 # Team page cards. Add a member here; renderTeam() iterates this list.
 # `from: person` reuses the founder profile (name, title, location, photo, CV).
@@ -596,8 +725,8 @@ experience:
     start: 2026-04
     end: present
     summary: >-
-      Providing high-end B2B software engineering and technical consulting services to international
-      enterprise clients, specializing in AI integration and workflow automation.
+      devjcat LLC is a remote two-person cybersecurity and software development company. Nick Ponych
+      leads security work from January 2027. I build AI agents and custom software.
     bullets:
       - lead: Autonomous Code Review Pipeline
         text: >-

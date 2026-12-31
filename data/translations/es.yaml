@@ -12,12 +12,14 @@ person:
     site: >-
       Ingeniero de AI / Full-stack Python con más de 15 años de experiencia comercial en desarrollo
       de software. Actualmente soy Ingeniero de Inteligencia Artificial en Improvado, construyendo
-      agentes LLM, pipelines RAG y analíticas automatizadas, mientras dirijo devjcat LLC como una
-      consultoría boutique de ingeniería y AI B2B. Experto en Python (Django, DRF, FastAPI), PHP
-      (Laravel), C# (.NET) y JavaScript (Node.js, Vue.js, Angular, Next.js). Sólida experiencia en
-      seguridad de redes e ingeniería de software. Apasionado por resolver problemas reales de
-      negocio, construir sistemas eficientes y mentorear a desarrolladores. Interesado en
-      herramientas de AI, automatización y tecnología asistencial como prótesis.
+      agentes LLM, pipelines RAG y analíticas automatizadas. También trabajo en devjcat LLC, una
+      empresa remota de dos personas de ciberseguridad y desarrollo de software. Nick Ponych dirige
+      el área de seguridad a partir de enero de 2027, y yo desarrollo agentes de IA y software a
+      medida. Experto en Python (Django, DRF, FastAPI), PHP (Laravel), C# (.NET) y JavaScript
+      (Node.js, Vue.js, Angular, Next.js). Sólida experiencia en seguridad de redes e ingeniería de
+      software. Apasionado por resolver problemas reales de negocio, construir sistemas eficientes y
+      mentorear a desarrolladores. Interesado en herramientas de AI, automatización y tecnología
+      asistencial como prótesis.
     resume: >-
       Ingeniero Senior Full-stack Python con más de 15 años de experiencia práctica en desarrollo de
       software. Apasionado por escribir código limpio y eficiente y construir soluciones
@@ -30,12 +32,14 @@ person:
         desarrollo empresarial clásico (.NET, Python, Angular) a ingeniería de AI de vanguardia.
       - >-
         Actualmente soy Ingeniero de AI en Improvado, construyendo agentes basados en LLM, pipelines
-        RAG y analíticas automatizadas para una plataforma de datos de marketing, mientras dirijo
-        devjcat LLC como una consultoría de ingeniería B2B. Enfocado en Ingeniería de Software
-        Autónoma: sistemas multi-agente, flujos de trabajo de automatización impulsados por LLM y
-        pipelines de revisión de código automatizados utilizando LangGraph, Model Context Protocol
-        (MCP), n8n y Google ADK. Fuerte defensor de ser un Contribuyente Individual (IC) práctico
-        que impulsa la arquitectura y escribe código listo para producción.
+        RAG y analíticas automatizadas para una plataforma de datos de marketing. También trabajo en
+        devjcat LLC, una empresa remota de dos personas de ciberseguridad y desarrollo de software.
+        Nick Ponych dirige el área de seguridad a partir de enero de 2027, y yo desarrollo agentes
+        de IA y software a medida. Enfocado en Ingeniería de Software Autónoma: sistemas
+        multi-agente, flujos de trabajo de automatización impulsados por LLM y pipelines de revisión
+        de código automatizados utilizando LangGraph, Model Context Protocol (MCP), n8n y Google
+        ADK. Fuerte defensor de ser un Contribuyente Individual (IC) práctico que impulsa la
+        arquitectura y escribe código listo para producción.
     readme: >-
       Soy un desarrollador full-stack con más de 15 años de experiencia construyendo sistemas web
       con un fuerte enfoque en el backend. Me especializo en Python y Django, pero también he
@@ -300,9 +304,9 @@ experience:
   - role: Fundador / Ingeniero de Software
     location: Cheyenne, WY
     summary: >-
-      Proporcionando servicios de ingeniería de software B2B de alta gama y consultoría técnica a
-      clientes empresariales internacionales, especializándose en integración de IA y automatización
-      de flujos de trabajo.
+      devjcat LLC es una empresa remota de dos personas de ciberseguridad y desarrollo de software.
+      Nick Ponych dirige el área de seguridad a partir de enero de 2027. Yo desarrollo agentes de IA
+      y software a medida.
     bullets:
       - lead: Pipeline de Revisión de Código Autónomo
         text: >-
