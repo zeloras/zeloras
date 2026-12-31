@@ -10,7 +10,7 @@
     "check": "node build/build.mjs --check",
     "translate": "node build/translate.mjs",
     "translate:force": "node build/translate.mjs --force",
-    "test": "node --test build/translate.test.mjs"
+    "test": "node --test build/*.test.mjs"
   },
   "dependencies": {
     "js-yaml": "^4.1.0"

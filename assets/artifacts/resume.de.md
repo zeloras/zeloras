@@ -1,8 +1,8 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # VITALII GERASIMOV
 **Senior KI / Python Ingenieur | LLM-Agenten, LangGraph & MCP**  
-Tiflis, Georgien | +995 599 089 376  
-social_zeloras.hepi6@8shield.net | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
+Tiflis, Georgien  
+business@devjcat.com | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
 
 ## BERUFLICHE ZUSAMMENFASSUNG
 Senior Full-Stack Python Ingenieur mit über 15 Jahren praktischer kommerzieller Erfahrung in der Softwareentwicklung. Leidenschaftlich daran interessiert, sauberen, effizienten Code zu schreiben und intelligente, moderne Lösungen zu entwickeln, die reale Geschäftsherausforderungen lösen.

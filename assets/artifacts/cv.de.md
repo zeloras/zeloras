@@ -1,13 +1,13 @@
 <!-- DO NOT EDIT — generated from data/profile.yaml by `npm run build`. Edit the YAML instead. -->
 # VITALII GERASIMOV
 **Senior KI / Python Ingenieur | LLM-Agenten, LangGraph & MCP**  
-Tiflis, Georgien | +995 599 089 376  
-social_zeloras.hepi6@8shield.net | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
+Tiflis, Georgien  
+business@devjcat.com | [LinkedIn](https://www.linkedin.com/in/krasnoglazik) | [GitHub](https://github.com/zeloras) | [Telegram](https://t.me/zeloras)
 
 ## BERUFLICHE ZUSAMMENFASSUNG
 Senior Full-Stack Python Ingenieur mit über 15 Jahren praktischer kommerzieller Erfahrung in der Softwareentwicklung. Leidenschaftlich daran interessiert, sauberen, effizienten Code zu schreiben und intelligente, moderne Lösungen zu entwickeln, die reale Geschäftsherausforderungen lösen. Wechselte von klassischer Unternehmensentwicklung (.NET, Python, Angular) zu modernem KI-Engineering.
 
-Derzeit ein KI-Ingenieur bei Improvado, der LLM-basierte Agenten, RAG-Pipelines und automatisierte Analysen für eine Marketingdatenplattform erstellt, während ich devjcat LLC als B2B-Ingenieurdienstleistung leite. Fokussiert auf autonome Softwareentwicklung: Multi-Agenten-Systeme, LLM-gesteuerte Automatisierungs-Workflows und automatisierte Code-Review-Pipelines unter Verwendung von LangGraph, Model Context Protocol (MCP), n8n und Google ADK. Starker Befürworter, ein praktischer Individual Contributor (IC) zu sein, der Architektur vorantreibt und produktionsbereiten Code schreibt.
+Derzeit ein KI-Ingenieur bei Improvado, der LLM-basierte Agenten, RAG-Pipelines und automatisierte Analysen für eine Marketingdatenplattform erstellt. Außerdem arbeite ich bei devjcat LLC, einem Remote-Unternehmen aus zwei Personen für Cybersicherheit und Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027, und ich entwickle KI-Agenten und individuelle Software. Fokussiert auf autonome Softwareentwicklung: Multi-Agenten-Systeme, LLM-gesteuerte Automatisierungs-Workflows und automatisierte Code-Review-Pipelines unter Verwendung von LangGraph, Model Context Protocol (MCP), n8n und Google ADK. Starker Befürworter, ein praktischer Individual Contributor (IC) zu sein, der Architektur vorantreibt und produktionsbereiten Code schreibt.
 
 ## KERNTECHNISCHE FÄHIGKEITEN
 - **Sprachen:** Python, JavaScript/TypeScript, SQL, PHP, C#
@@ -34,7 +34,7 @@ KI-Ingenieur auf einer Marketing-Analytik-SaaS-Plattform, die LLM-gestützte Pro
 
 **Gründer / Software Engineer**  
 *devjcat LLC, Cheyenne, WY (Remote)* | April 2026 – Gegenwärtig  
-Bereitstellung von hochwertigen B2B-Softwareengineering- und technischen Beratungsdiensten für internationale Unternehmenskunden, spezialisiert auf AI-Integration und Workflow-Automatisierung.
+devjcat LLC ist ein Remote-Unternehmen aus zwei Personen für Cybersicherheit und Softwareentwicklung. Nick Ponych leitet die Sicherheitsarbeit ab Januar 2027. Ich entwickle KI-Agenten und individuelle Software.
 
 * **Autonome Code-Überprüfungs-Pipeline:** Entwickelt und implementiert ein automatisiertes, LLM-gesteuertes Code-Überprüfungssystem für GitHub-Commits unter Verwendung von n8n, was die manuelle PR-Überprüfungszeit erheblich reduziert.
 * **AI-Agenten-Entwicklung:** Autonome AI-Agenten mit Google ADK entwickelt, die in der Lage sind, tiefgehende Projektrepository-Analysen durchzuführen, indem benutzerdefinierte Cursor-Fähigkeiten integriert werden, sodass Agenten Aufgaben lösen und End-to-End-Pull-Requests generieren.

@@ -31,7 +31,7 @@ function merge(base, overlay) {
 /**
  * The profile for one language: English source, optionally overlaid with a
  * cached translation. Missing translations silently fall back to English.
- * Approved locale copy in company.i18n is applied last so it stays exact.
+ * Approved locale copy in company.i18n and i18n is applied last so it stays exact.
  */
 export function loadProfile(lang) {
   const source = loadSource();
@@ -39,11 +39,13 @@ export function loadProfile(lang) {
   const raw = readIfExists(abs(translationFile(lang)));
   const overlay = raw ? yaml.load(raw) : null;
   const merged = merge(source, overlay);
-  const pinned = source.company?.i18n?.[lang];
-  if (pinned && merged.company) {
-    merged.company = merge(merged.company, pinned);
+  const pinnedCompany = source.company?.i18n?.[lang];
+  if (pinnedCompany && merged.company) {
+    merged.company = merge(merged.company, pinnedCompany);
   }
-  return { ...merged, lang, _translated: Boolean(overlay) };
+  const pinned = source.i18n?.[lang];
+  const localized = pinned ? merge(merged, pinned) : merged;
+  return { ...localized, lang, _translated: Boolean(overlay) };
 }
 
 export const languages = (source = loadSource()) => source.site.languages ?? [source.site.default_language];
